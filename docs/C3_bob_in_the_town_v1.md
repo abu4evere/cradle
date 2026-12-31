@@ -72,3 +72,25 @@ A look, not a test: 12 towns, no second Bob. A yes here would need new towns, ne
 - **Towns 101 to 104 are not counted** (101 to 103 whole, 104 in part). The first look starts again with **12 new towns, 113 to 124**, new Bobs (68,000,113 to 68,000,124), the same five lives, the same five questions, the same lines. The guesses stay as they were written; I have now seen four spoiled towns, so they are no longer blind, and I do not change them.
 - **One thing is added beside question 5** (told, without a line): between 8 and 12, the share of his free time at home with a plate on the table, and how many plates he took.
 - **All six checks passed in the repaired town** (15:41): dice in towns 5 and 6 have food at home .98 to 1.00 of the time in every year and a plate on the table .64 to 1.00 of the time from 8 on; other families .996 to .998; the walker with his body lives 24 years in town 5 without falling once and takes 24 to 37 plates a year.
+
+## What came out (towns 113 to 124, 31 December 2026, one count; a look, not a test)
+The world was sound this time: food in his family's cupboard .90 to 1.00 of the time in every three years of every life, in Bob's homes a plate on the table .84 to 1.00 of his free time at home between 8 and 12 (for the walker, who takes them, .44 to .95).
+
+**All five answers are no.** (mean of 12 towns; bob minus never-learning; bob minus dice)
+1. Near her: .774; +.040 [-.040, +.121]; -.004 [-.061, +.050]. No.
+2. Day and night: -.033; -.039 [-.073, +.002]; -.033 [-.053, -.012]. No (against dice the wrong way round).
+3. To school by himself: .001 of the school hours. No.
+4. Understands the call: against silence -.08 steps [-.62, +.33], against strange sounds +.10 [-.04, +.35]. No.
+5. Feeds himself: bought nothing, earned nothing, falls 10.2 times a year (never-learning 10.9, dice 10.0, scripted child .1, the walker with his body .2). No.
+Also told: until 18 he falls 4.3 times a year, the never-learning 7.8, dice 4.1. He is better off than one who never learns, not better than one who moves by chance. From about 13 on he, dice and the never-learning live in the clinic: the town fetches a child home only until 12.
+Guesses were 50, 40, 12, 22, 7: five times no.
+
+## Inside him (looked at afterwards, no line was written for it: hints). `studies/C3/knows.py`, `choice.py`, `look_*.py`
+The creator asked: does his brain get better over the years, and is the trouble his memory?
+- **He learns what bread is, by himself, and it grows with the years.** What his brain expects a bite to do to his hunger with bread in the hand (really -.349), on moments he has not lived yet, mean of 12 towns: at 3 -.04, at 4 -.11, at 5 -.16, at 6 -.20, at 8 -.27, at 11 -.29. With an empty hand about -.04 (really 0). Of the other eleven moves with bread in the hand he expects next to nothing (at 8: +.01 to -.06). First seen in towns 113 to 115, then the same in the nine others.
+- **He does not forget it:** at 24, after about ten years with hardly any bread, -.29 (.15 to .38).
+- **He came to bite when hungry and to keep the bread when not:** at 8 to 13, of 100 moments with bread: hungry 7 to 26, not hungry 1 to 4 (12 of 12 towns); at 3 to 5 there is little difference.
+- **But he does not do what he knows.** At 8 the bite is by far the best single move to him (relief 2.1, the others -.2 to .5), yet hungry with bread he bites in about 16 of 100 moments.
+- **Why not (two lives lived again, and his plans worked out for 12):** not curiosity: without its pull he would bite in 32 to 42 of 100 instead of 29 to 39 (towns 113 and 115, at 7 to 9). Two other things: (a) **waiting looks better to him afterwards**, in 12 of 12 towns: what he expects to come after any other move is higher than after the bite by .4 to 1.2, as if the bread would still be there to be eaten; (b) looking ONE move ahead the bite would win in 73 of 100 moments, looking THREE ahead as he does, in 33: the further he imagines, the more often a mistaken guess wins.
+- **The plate he never understood.** Between 8 and 13 he took 202 plates in 12 towns, dice 380. In front of a laid table he reaches out in 1 to 9 of 100 moments. At 13 his brain expects of "take, then bite" there no more than elsewhere (-.05 and -.05, really -.35).
+So it is two different lacks: the common thing (bread, about 25 times a year) is learned and kept but not done; the rare thing two moves away (the plate) is not learned at all.
