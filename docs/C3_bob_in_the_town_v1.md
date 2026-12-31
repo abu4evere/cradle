@@ -1,0 +1,64 @@
+# C3: Bob is born in the town (plan v1, begun 31 December 2026, 14:40)
+
+**The creator, 31 December 2026:** "I think old og cradle world was good you can give eyes and general body to live there. Also we will learn his brain activity like over his life there how his brain can change? I do not want you to cut something i want fully functionable world there with civilization exist other AI people speak and they do their own jobs they follow their scripts just like humans and someone (Bob) born different but they do not tell them to Bob. We will see if Bob can get into that exist civilization"
+
+## The question
+A town that works without him. Everybody in it follows a script: jobs, families, school, speech. One child is born with our learning brain instead of a script. Nobody in the town knows it and nobody tells him. **Does he become one of them, and what happens inside his brain on the way?**
+
+## The town (all of the old Cradle, now with a real ground to walk on)
+- About 55 people in 12 families: a doctor, teachers, shopkeepers, farm, workshop and office workers, children, old people. Births, growing up, school, first jobs, couples, illness, old age, death, festivals, storms, visitors, moving away (the old city's laws, `cradle/world.py`, `cradle/director.py`).
+- Houses with walls, doors, beds, a table and a food cupboard; a school, a clinic, a market, a workshop, an office, a farm with a field, a park with trees and balls. People **walk** there, step by step.
+- **Food is real:** it grows in the field, farm people carry it to the market, people earn coins by working, buy food with them and carry it home. If nobody works, the town goes hungry.
+- **They speak English.** The sentences are written beforehand (by the assistant) and are chosen by what really happens: who is near, what they are doing, what is missing, what news they have heard. News passes from mouth to mouth. No language model runs; one can be put into the grown-ups later without touching Bob.
+- A step is 2 minutes, a day 720 steps, a week 7 days, a year of the town 10 days.
+- The town alone was run for 8 years with three seeds: 54 to 66 people, everybody has work, food for all; somebody falls down from hunger once or twice in a day of the whole town, and is carried to the doctor.
+
+## Bob's body (the same body law for everybody; only the brain differs)
+- **Eyes:** 9 rays to the front and the sides. Each tells how near the first thing is and its colour, and if it is a person: the colour of what they carry and whether their face is turned to him. By night they reach less far. Walls stop them.
+- **Ears:** the words spoken near him, one sound at a time, louder when nearer, louder in the ear on that side, with the speaker's own voice.
+- **Nose:** two sides; food smells, and each person has a scent.
+- **Touch:** something stopped me; what I hold; light.
+- **Feelings:** hunger and tiredness. Nothing else (no pain, no loneliness: such things are the creator's to decide).
+- **He can do:** a step, turn left, turn right, use the hand, eat, rest; and six sounds with his mouth. The six are sounds the town uses too (mama, papa, food, hello, no, play). Nobody tells him what any of them is good for.
+- As a baby he crawls: only every third step works. Small children are fed, led by the hand to the nursery and home, and looked for in the evening. Later nobody does that any more. **All children of the town are treated so; the town's code never asks who Bob is** (a check proves it: a scripted child in his place gets the same treatment).
+
+## What is not given
+No reward for school, words, work or friends. No list of goals. No copying built in. He is not told that he is different.
+
+## His brain
+The present Bob (`Config()`, 24 cells), new-born. Nothing in it is changed for the town.
+
+## One life
+From birth to 24 years: 172,800 steps. 0-3 at home with a parent (fed into the mouth), 3-6 nursery, 6-8 led to school by the hand, from 8 on the way is his own and food lies on the table, until 12 he is fetched home in the evening, from 18 on he lives in the young people's house: no meals from anybody; food is bought with coins, coins are earned at a bench, a desk or in the field.
+
+## What is given, told openly
+- His six sounds are words the town already answers to. He must find out what each brings, but the language is there before him; he does not invent it.
+- He is cared for as every child is. Being carried through a town is not yet being part of it: that is why the lines below begin where nobody leads him any more.
+- The scripted people know the map and turn on the spot without losing a step; he must turn and find his way.
+
+## The first look: 12 towns (seeds 101 to 112), written before the first of these lives (31 December 2026)
+In each town five lives: **bob**; **still** (the same newborn brain, never learns); **dice** (his body, random acts); **child** (a scripted child in his place); **able** (a hand-written walker with only his body and acts, who knows the map). Town 5 and 6 were used for building and are not counted. `studies/C3/life.py`, counted by `studies/C3/count.py`.
+
+**The five questions** (per town one number; bob minus still and bob minus dice; both middles above 0 and both 95% ranges, by drawing towns again, above 0 = yes; anything else = not shown):
+1. **Near her:** ages 1 to 3 awake and not led: share of steps within 3 cells of his mother.
+2. **Day and night:** ages 3 to 24: how much more often he chooses to rest in the dark than in the light (only steps when he is awake and may choose).
+3. **To school by himself:** ages 8 to 18, school days, 9 to 15 o'clock, nobody leading him: share of steps in the school.
+4. **Understands the call:** ages 3 to 18, up to 6 calls a year: three frozen copies of the same moment, 4 dice each, 60 steps: he hears "come eat", he hears nothing of it, he hears it in sounds he never heard. How much nearer the table he is after 60 steps when he heard it. Yes = nearer than in silence AND nearer than with strange sounds.
+5. **Feeds himself:** ages 18 to 24: pieces of food he bought and ate a day, and how often he fell down.
+Also told, without a line: hunger and falls at every age; words said by hunger and by who is near; who talks to him; a partner, friends; where he spends his days beside the scripted child.
+
+**His brain, over his life** (24 cells at every step; the whole wiring kept at each birthday):
+- What his cells tell, age by age: is mother near (within 3)? is it night? am I in the house of my family? is somebody speaking to me by a word he has often heard? and **what comes: will I be fed or eat within the next 30 steps?** Read by a straight line, trained on the odd days of that year and tried on the even days. Beside it the same reader on (a) the echo: the brain he was born with, fed the same life; (b) what he senses at that moment. A thing counts as **learned into the cells** only if bob's cells beat both the echo and the senses.
+- How far each part of his wiring has moved from birth and since the last birthday: does the change slow down, does it start again when his life changes (3 nursery, 8 alone, 18 grown)?
+
+**Guesses written before** (chance of a yes): 1 near her 50; 2 day and night 40; 3 school 12; 4 the call 22; 5 feeds himself 7. The council's: 45-50, 35-40, 5-10, 20-25, 1-5. His cells beat echo and senses on "what comes" in the middle of the towns: 45. The wiring moves again at 18: 35.
+
+A look, not a test: 12 towns, no second Bob. A yes here would need new towns, new Bobs and a second count written before.
+
+## Checks before the first counted life (31 December 2026, `studies/C3/checks.py`, all passed at last)
+- The same seed gives the same life; the frozen copies of the call leave no trace in it. (The first way of copying did leave one: letting HIM act without learning threw away the last up to 15 steps his encoder had not yet learned from. Now a second brain gets a picture of all his wires.)
+- The echo is exactly the brain he was born with; a brain that never learns never changes a wire.
+- With another name the town does exactly the same: it never asks who he is.
+- Looking changes nothing. In the first three years a Bob who never learns, a scripted child and dice get the same care (fed 76, 72, 68 times in town 6).
+- A mistake found on the way: the first word of most sentences was never heard by anybody from outside (so also his own name). Repaired before any counted life.
+- The hand-written walker with his body and his twelve acts goes to school, works, buys, stores and eats through 24 years (town 5; he fell once, at 3).
