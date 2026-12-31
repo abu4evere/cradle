@@ -174,7 +174,7 @@ def live(who, town, years, twins=True, log=True):
         album["0"] = wires(ag)
     n = int(years * YEAR)
     R = {k: np.zeros((n, *s), d) for k, s, d in (("c", (), np.uint16), ("face", (), np.uint8), ("act", (), np.uint8), ("hunger", (), np.float16), ("tired", (), np.float16), ("coins", (), np.uint16), ("place", (), np.uint8), ("light", (), np.float16),
-         ("mum", (), np.uint8), ("dad", (), np.uint8), ("near", (), np.uint8), ("word", (), np.int16), ("who", (), np.int16), ("to_me", (), bool), ("state", (), np.uint8), ("home_food", (), np.uint16), ("table", (), np.uint8))}
+         ("mum", (), np.uint8), ("dad", (), np.uint8), ("near", (), np.uint8), ("word", (), np.int16), ("who", (), np.int16), ("to_me", (), bool), ("state", (), np.uint8), ("home_food", (), np.uint16), ("table", (), np.uint8), ("plates", (), np.uint8))}
     if ag:
         R |= {"H": np.zeros((n, 24), np.float16), "E": np.zeros((n, 24), np.float16), "S": np.zeros((n, 97), np.float16), "err": np.zeros(n, np.float16)}
     last, t0, prev, felt, asked = Counter(), time.time(), None, None, Counter()
@@ -197,6 +197,7 @@ def live(who, town, years, twins=True, log=True):
         R["mum"][i], R["dad"][i] = far(t.people[me.mother]), far(t.people[me.father])
         R["near"][i] = min(sum(1 for q in t.living if q is not me and far(q) <= 4), 255)
         R["home_food"][i], R["table"][i] = min(me.home.food, 65535), min(int(steps_to(g, me.home.house["by_table"][0])[me.c]), 255)
+        R["plates"][i] = min(me.home.plates, 255)
         R["state"][i] = me.collapsed + 2 * me.out + 4 * (me.led_by is not None) + 8 * (me.sick > 0.2)
         if b.hears:
             R["word"][i], R["who"][i], R["to_me"][i] = WORDS.setdefault(b.hears[1], len(WORDS) + 1), b.hears[0], t.people[b.hears[0]].to == me.id

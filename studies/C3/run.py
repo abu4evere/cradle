@@ -21,6 +21,6 @@ def one(job):
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(int(sys.argv[1])) as ex:
-        for line in ex.map(one, [(w, t) for t in range(101, 113) for w in ("bob", "still", "dice", "child", "able")]):
+        for line in ex.map(one, [(w, t) for t in range(113, 125) for w in ("bob", "still", "dice", "child", "able")]):
             print(time.strftime("%H:%M"), line, flush=True)
     print("ALL DONE", flush=True)

@@ -511,8 +511,11 @@ class Town:
             return
         if p.led_by is not None:
             return
-        if p.load == "bread" and p.n == 1 and p.hunger > 0.15:
+        if p.load == "bread" and (p.n == 1 and p.hunger > 0.15 or p.n and p.hunger > 0.5):
             self.eat(p)
+            return
+        if p.load == "bread" and p.n > 1 and self.age(p) >= 18:                       # shopping that was broken off (fell asleep, called away): home with it
+            p.errand = ("shop", None, self.t + 150, True)
             return
         if self.t >= p.until:
             self.decide(p)
@@ -846,7 +849,7 @@ class Town:
                     inside[0].errand = ("cook", None, self.t + 150, eaters, 0)
                     idle.remove(inside[0])
         if hh.food < 5 * len(ppl) and 9 <= h < 18.5 and not any(p.errand and p.errand[0] == "shop" for p in grown):
-            free = [p for p in idle if (not self.working(p) or hh.food < 2) and p.what in ("free", "home", "work", "eat") and p.n == 0]
+            free = [p for p in idle if (not self.working(p) or hh.food < 2) and p.what in ("free", "home", "work", "eat") and (p.n == 0 or p.load == "crop")]
             if free and not self.storm:
                 free[0].errand = ("shop", None, self.t + 200, False)
 

@@ -36,3 +36,20 @@ if which == "5":      # a Bob, a newborn who never learns and a scripted child g
     for who in ("still", "child", "dice"):
         x = L.live(who, 6, 3, False, False)
         print("5 care in the first three years:", who, {k: sum(r.get(k, 0) for r in x["rows"]) for k in ("fed", "given", "collapsed")}, "mean hunger", round(float(x["R"]["hunger"].astype(float).mean()), 3))
+if which == "6":      # is there really food? checks.py 6 town who: every family's cupboard, the table, and bread that a grown-up carries about (added after towns 101-104 were spoiled by exactly this)
+    from cradle.town import DAY, YEAR
+    town, who = int(sys.argv[2]), sys.argv[3]
+    b = N.Newcomer(10); b.odd = None; b.seed = town; b.reset(town)
+    t, me, d = b.town, b.me, np.random.default_rng([town, 5])
+    n, food, table, all_, held, worst = np.zeros(10), np.zeros(10), np.zeros(10), [0, 0], {}, 0
+    for i in range(10 * YEAR):
+        b.step(int(d.integers(12)) if who == "dice" else 5)
+        y = i // YEAR
+        n[y] += 1; food[y] += me.home.food > 0; table[y] += me.home.plates > 0
+        if i % 20 == 0:
+            for hh in t.homes:
+                if hh.members and hh.house is not t.g.lodge:
+                    all_[0] += 1; all_[1] += hh.food > 0
+            now = {p.id: held.get(p.id, 0) + 20 for p in t.living if p is not me and p.load == "bread" and p.n > 1}
+            held, worst = now, max([worst, *now.values()])
+    print("6", who, town, "food in his family's cupboard, year by year:", (food / n).round(2).tolist(), "| a plate on the table from 8 on:", (table / n).round(2).tolist()[8:], "| all families:", round(all_[1] / all_[0], 3), "| longest a grown-up carried bread about:", round(worst / DAY, 2), "days")
