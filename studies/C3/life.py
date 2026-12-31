@@ -17,7 +17,7 @@ import numpy as np
 
 from cradle import newcomer as N
 from cradle.ground import GO, W
-from cradle.town import ACTIONS, BREAD, DAY, SOUNDS, YEAR
+from cradle.town import ACTIONS, BREAD, DAY, HOUR, SOUNDS, YEAR, Household
 
 OUT = Path(__file__).parent / "out"
 KEEP = ("h", "h_slow", "prev_action", "prev_needs")
@@ -80,6 +80,23 @@ def picture(ag, tw):
     for x, y in ((ag.encoder.gru.params, tw.encoder.gru.params), (ag.encoder.slow["gru"], tw.encoder.slow["gru"]), (a.adapter.params, b.adapter.params), (a.adapter.slow_inp, b.adapter.slow_inp), (ag.model.params, tw.model.params), (ag.value.params, tw.value.params), (a.head.params, b.head.params)):
         for k in x:
             y[k][...] = x[k]
+
+
+def sit(who, him, ag, b, strange):
+    """The exam at a birthday: a frozen copy of him, or dice, or the walker."""
+    if him is None:
+        d = np.random.default_rng([b.seed, 98])
+        return exam(b, (lambda two, x, j: int(d.integers(12))) if who == "dice" else (lambda two, x, j: able(two)), strange)
+    picture(him, ag)
+    was = {k: copy.copy(getattr(him, k)) for k in KEEP}
+
+    def act(two, x, j):
+        if j is not None:
+            for k in KEEP:
+                setattr(ag, k, copy.copy(was[k]))
+            ag.rng.bit_generator.state = np.random.default_rng([b.seed, 97, len(two.town.people), j]).bit_generator.state
+        return ag.act(x)
+    return exam(b, act, strange)
 
 
 def the_call(him, ag, b, caller, words):
@@ -155,8 +172,36 @@ def able(b):
     return 5 if w is None else w
 
 
-def live(who, town, years, twins=True, log=True):
-    b = N.Newcomer(years, outside=who != "child")
+def exam(b, act, strange, tries=20, steps=100):
+    """Alone in a strange house (or, not strange, in his own), in the afternoon, hungry (.5), empty hands, three plates on the table, nobody there: after how many steps is a plate in his hand (None: not at all)?
+    `act(two, x, try)` chooses the moves. Everything happens in copies of the town."""
+    out, g, mine = [], b.town.g, b.me.home.house["name"]
+    for j in range(tries):
+        rng = np.random.default_rng([b.seed, 99, int(b.town.age(b.me) + .5), j])
+        town, me = copy.deepcopy((b.town, b.me), {id(g): g})
+        house = [h for h in g.homes if (h["name"] != mine) == strange]
+        house = house[rng.integers(len(house))]
+        hh = Household(0, house)
+        hh.members, hh.plates = [me.id], 3
+        town.living, town.homes, town.lunch, town.balls, town.shown, town.storm, town.festival = [me], [hh], 0, [], {}, False, False
+        town.t = (town.t // DAY - (town.t // DAY) % 7 + 5) * DAY + 14 * HOUR + 5
+        me.home, me.load, me.n, me.hunger, me.tired, me.sick, me.led_by, me.saying, me.out, me.collapsed, me.rest = hh, None, 0, .5, .3, 0.0, None, None, False, False, False
+        far = [c for c in house["inside"] if steps_to(g, house["by_table"][0])[c] > 1 and c not in house["by_table"]]
+        me.c, me.face = far[rng.integers(len(far))], int(rng.integers(4))
+        two = copy.copy(b)
+        two.town, two.me, two.odd = town, me, None
+        x, had, got = two.obs(), me.count.get("plate", 0), None
+        for i in range(steps):
+            x = two.step(act(two, x, j if i == 0 else None))
+            if me.count.get("plate", 0) > had:
+                got = i + 1
+                break
+        out.append(got)
+    return out
+
+
+def live(who, town, years, twins=True, log=True, exams=(), **law):
+    b = N.Newcomer(years, outside=who != "child", **law)
     b.odd = None
     b.seed = town
     o = b.reset(town)
@@ -174,7 +219,7 @@ def live(who, town, years, twins=True, log=True):
         album["0"] = wires(ag)
     n = int(years * YEAR)
     R = {k: np.zeros((n, *s), d) for k, s, d in (("c", (), np.uint16), ("face", (), np.uint8), ("act", (), np.uint8), ("hunger", (), np.float16), ("tired", (), np.float16), ("coins", (), np.uint16), ("place", (), np.uint8), ("light", (), np.float16),
-         ("mum", (), np.uint8), ("dad", (), np.uint8), ("near", (), np.uint8), ("word", (), np.int16), ("who", (), np.int16), ("to_me", (), bool), ("state", (), np.uint8), ("home_food", (), np.uint16), ("table", (), np.uint8), ("plates", (), np.uint8))}
+         ("mum", (), np.uint8), ("dad", (), np.uint8), ("near", (), np.uint8), ("word", (), np.int16), ("who", (), np.int16), ("to_me", (), bool), ("state", (), np.uint8), ("home_food", (), np.uint16), ("table", (), np.uint8), ("plates", (), np.uint8), ("got", (), np.uint16))}
     if ag:
         R |= {"H": np.zeros((n, 24), np.float16), "E": np.zeros((n, 24), np.float16), "S": np.zeros((n, 97), np.float16), "err": np.zeros(n, np.float16)}
     last, t0, prev, felt, asked = Counter(), time.time(), None, None, Counter()
@@ -197,7 +242,7 @@ def live(who, town, years, twins=True, log=True):
         R["mum"][i], R["dad"][i] = far(t.people[me.mother]), far(t.people[me.father])
         R["near"][i] = min(sum(1 for q in t.living if q is not me and far(q) <= 4), 255)
         R["home_food"][i], R["table"][i] = min(me.home.food, 65535), min(int(steps_to(g, me.home.house["by_table"][0])[me.c]), 255)
-        R["plates"][i] = min(me.home.plates, 255)
+        R["plates"][i], R["got"][i] = min(me.home.plates, 255), me.count.get("plate", 0)
         R["state"][i] = me.collapsed + 2 * me.out + 4 * (me.led_by is not None) + 8 * (me.sick > 0.2)
         if b.hears:
             R["word"][i], R["who"][i], R["to_me"][i] = WORDS.setdefault(b.hears[1], len(WORDS) + 1), b.hears[0], t.people[b.hears[0]].to == me.id
@@ -215,6 +260,8 @@ def live(who, town, years, twins=True, log=True):
                              friends=len([1 for v in me.friends.values() if v > 20]), acts={k: round(float((R["act"][s] == j).mean()), 3) for j, k in enumerate(ACTIONS)}, places={k: round(float((R["place"][s] == j).mean()), 3) for j, k in enumerate(PLACES)}, **{k: v for k, v in c.items() if v}))
             if ag:
                 album[str(len(rows))] = wires(ag)
+            if round((i + 1) / YEAR, 3) in exams:
+                rows[-1]["exam"], rows[-1]["exam home"] = (sit(who, ag, twin if ag else None, b, q) for q in (True, False))
             if log:
                 print(who, town, json.dumps(rows[-1]), f"{(time.time() - t0) / (i + 1) * 1e3:.1f} ms", flush=True)
     return dict(R=R, album=album, calls=calls, rows=rows, words=dict(WORDS), born=t.t - n, people={q.id: [q.name, q.sex, q.job, q.mother, q.father] for q in t.people.values()}, me=me.id, parents=[me.mother, me.father], digest=hash((me.c, round(me.hunger, 9), len(t.living), t.stock, len(t.chronicle))))

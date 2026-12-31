@@ -16,6 +16,9 @@ GIVE = ("here {q} eat", "eat your food {q}", "food for you {q}", "here is food {
 FED = ("good {q}", "eat well {q}", "that is good food")
 NOFOOD = ("no {q} not now you have eaten", "no food now {q} wait for dinner", "wait a little {q}")
 NOTHING = ("there is no food at home {q} i have to buy some", "the cupboard is empty {q}")
+SHOW = ("look {q} this is food", "food {q} take it", "this is your food {q}", "take it {q} eat")
+THING = {"table": ("this is the table {q}", "look {q} the table"), "bed": ("this is a bed {q}", "look {q} your bed"), "cupboard": ("this is the cupboard {q}", "look {q} the cupboard"),
+         "ball": ("a ball {q}", "look {q} a ball"), "food": ("this is food {q}", "look {q} food")}
 BED = ("time for bed {q}", "come {q} it is late go to sleep", "good night {q} sleep well")
 WAKE = ("good morning {q} wake up", "{q} it is morning come eat")
 LEAD = {"school": ("come {q} we go to school", "take my hand {q} school is waiting", "come {q} it is time for school"), "nursery": ("come {q} we go to your friends", "take my hand {q}", "come {q} time to go and play"),
@@ -75,6 +78,10 @@ def line(town, p, q):
         return pick(SICK)
     if p.role == "doctor" and p.what == "work":
         return pick(DOCTOR if q.sick > 0.2 else WORK["clinic"])
+    if town.lessons is True and own and aq < 8 and r.random() < 0.6:                              # names what the child has before its eyes, or in its hand
+        thing = town.before(q)
+        if thing:
+            return pick(THING[thing])
     if a >= 12 and aq < 3:
         return pick(BABY["name"] if r.random() < 0.4 else BABY["warm"])
     if p.what == "teach":

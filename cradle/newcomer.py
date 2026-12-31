@@ -116,7 +116,7 @@ class Newcomer:
                     s[8 * k:8 * k + 8] = (1 - d / 11, *(v * dim for v in col), *(v * dim for v in held), 1.0 if -(fx * dx + fy * dy) > 0.7 * d else 0.0)
                     hit = (c, d, q.id)
                     break
-                col = (1.0, 0.3, 0.6) if c in balls else (0.6, 0.85, 0.1) if c in t.ripe and t.ripe[c] <= t.t else g.look[c]
+                col = (1.0, 0.3, 0.6) if c in balls else CARRY["bread"] if t.shown.get(c, 0) > t.t else (0.6, 0.85, 0.1) if c in t.ripe and t.ripe[c] <= t.t else g.look[c]
                 if col is not None:
                     s[8 * k:8 * k + 4] = (1 - d / 11, *(v * dim for v in col))
                     hit = (c, d, None)
@@ -164,7 +164,7 @@ class Newcomer:
                     src.append((q.c, FOOD))
         for c, k in self.smelly[me.c]:
             hh = me.home
-            if k == "stall" and t.stock or k == "lunch" and t.lunch or k == "cupboard" and (c != hh.house["cupboard"] or hh.food) or k == "table" and c == hh.house["table"] and hh.plates or k == "shelf" and hh.food:
+            if t.shown.get(c, 0) > t.t or k == "stall" and t.stock or k == "lunch" and t.lunch or k == "cupboard" and (c != hh.house["cupboard"] or hh.food) or k == "table" and c == hh.house["table"] and hh.plates or k == "shelf" and hh.food:
                 src.append((c, FOOD))
         for i, (x, y) in enumerate(tips):
             v = np.zeros(3)

@@ -17,6 +17,7 @@ DAY, HOUR, YEAR_DAYS = 720, 30, 10
 YEAR = DAY * YEAR_DAYS
 SOUNDS = ("mama", "papa", "food", "hello", "no", "play")
 ACTIONS = ("step", "left", "right", "hand", "eat", "rest") + SOUNDS
+HOLD, MOMENT, PATIENCE = 3, 10, 12          # steps a bread is held before the bite (seen); to come by oneself, to try by oneself (lessons)
 BREAD, CROP = 0.35, 0.12                  # how much hunger one piece takes away
 HUNGRY, TIRED = 0.0014, 0.0012            # a step awake
 JOBS = ("farm", "market", "school", "clinic", "workshop", "office")
@@ -34,7 +35,7 @@ class Household:
 class Person:
     __slots__ = ("id", "name", "sex", "born", "home", "role", "job", "mother", "father", "partner", "children", "c", "face", "load", "n", "hunger", "tired", "sick",
                  "coins", "what", "goal", "until", "led_by", "leading", "errand", "saying", "said", "to", "reply", "friends", "known", "news", "greeted", "temper", "scent",
-                 "clothes", "rest", "bumped", "out", "collapsed", "box", "k", "count", "gone", "last_meal")
+                 "clothes", "rest", "bumped", "out", "collapsed", "box", "k", "count", "gone", "last_meal", "bite")
 
     def __init__(self, i, name, sex, born, home):
         self.id, self.name, self.sex, self.born, self.home = i, name, sex, born, home
@@ -45,11 +46,16 @@ class Person:
         self.saying, self.said, self.to, self.reply = None, 0, None, None
         self.friends, self.known, self.news, self.greeted = {}, {}, set(), set()
         self.rest, self.bumped, self.out, self.collapsed, self.box, self.k = True, False, False, False, False, 0
-        self.count, self.gone, self.last_meal = {}, None, -1
+        self.count, self.gone, self.last_meal, self.bite = {}, None, -1, 0
 
 
 class Town:
-    def __init__(self, seed: int = 1, families: int = 12, director: bool = True):
+    def __init__(self, seed: int = 1, families: int = 12, director: bool = True, table: str = "unseen", lessons=False):
+        """table: how the scripted people eat. "unseen": the bread goes from the cupboard straight into them (C3, the first look). "seen": everybody takes it into the
+        hand, holds it and bites. "ghost": eaten unseen, but the same bread shows on the table (or the cupboard) for as long and is gone, in nobody's hand.
+        lessons: parents teach their children, all children alike (family table, bed, names of things): see `lesson`. "placed": the same leading,
+        turning and waiting, but the parent names nothing, shows nothing and says no good: only the chances."""
+        self.table, self.lessons, self.shown = table, lessons, {}
         self.rng = random.Random(seed)
         self.g, self.t, self.next = Ground(), 0, 1
         self.people: dict[int, Person] = {}
@@ -442,6 +448,25 @@ class Town:
                     self.say(p, speech.line(self, p, q), q.id, "talk" if r() < 0.5 else None)
                     p.said = 0
 
+    def before(self, q):
+        """The thing a child holds or looks straight at, near by: what a parent can see and name. None if there is nothing to name."""
+        if q.load == "bread" and q.n:
+            return "food"
+        c = q.c
+        for _ in range(3):
+            if q.face in (1, 3) and not 0 < c % W < W - 1:
+                return None
+            c += GO[q.face]
+            if not 0 <= c < len(self.g.kind):
+                return None
+            if any(b[0] == c for b in self.balls):
+                return "ball"
+            if self.g.kind[c] in ("table", "bed", "cupboard"):
+                return self.g.kind[c]
+            if self.g.solid[c]:
+                return None
+        return None
+
     def near(self, p, d):
         x, y = p.c % W, p.c // W
         out = [(abs(q.c % W - x) + abs(q.c // W - y), q.id, q) for q in self.living if q is not p]
@@ -452,7 +477,7 @@ class Town:
         a = self.age(p)
         around = [(k, q) for k, q in self.near(p, 10) if q.id not in self.outside and not q.collapsed]
         tell = lambda q, s: None if q.saying else self.say(q, speech.fill(self.pick(s), self, q, p), p.id)      # noqa: E731
-        free = lambda q: q.errand is None and (q.what not in ("sleep", "work", "teach") or q.what == "sleep" and a < 6)      # noqa: E731
+        free = lambda q: q.errand is None and (q.what not in ("sleep", "work", "teach") or q.what == "sleep" and a < 6) and not (self.lessons and sound == "play" and self.night())      # noqa: E731
         if sound in ("mama", "papa"):
             q = next((q for _, q in around if q.id == (p.mother if sound == "mama" else p.father)), None)
             if q and free(q) and a < 12:
@@ -512,7 +537,7 @@ class Town:
         if p.led_by is not None:
             return
         if p.load == "bread" and (p.n == 1 and p.hunger > 0.15 or p.n and p.hunger > 0.5):
-            self.eat(p)
+            self.chew(p)
             return
         if p.load == "bread" and p.n > 1 and self.age(p) >= 18:                       # shopping that was broken off (fell asleep, called away): home with it
             p.errand = ("shop", None, self.t + 150, True)
@@ -523,6 +548,26 @@ class Town:
             self.walk(p, p.goal)
             return
         self.here(p)
+
+    def chew(self, p):
+        """Bites the bread in the hand; in a town that eats seen, after holding it for a moment."""
+        if self.table == "seen" and p.bite < HOLD - 1:
+            p.bite += 1
+            return
+        p.bite = 0
+        self.eat(p)
+
+    def meal_bread(self, p, cell):
+        """One bread of the family's for a scripted person, at the table or the cupboard."""
+        p.home.food -= 1
+        if self.table == "seen" and not p.n:
+            self.take(p, "bread")
+            p.face = next((d for d in range(4) if p.c + GO[d] == cell), p.face)
+            return
+        if self.table == "ghost":
+            self.shown[cell] = max(self.t, self.shown.get(cell, 0)) + HOLD
+        p.hunger = max(0.0, p.hunger - BREAD)
+        self.tally(p, "ate_bread")
 
     def working(self, p):
         h, a = self.h, self.age(p)
@@ -619,21 +664,23 @@ class Town:
                 a = self.age(p)
                 if a >= 18:
                     while p.home.food and p.hunger > 0.2:                              # eats until full
-                        p.home.food -= 1
-                        p.hunger = max(0.0, p.hunger - BREAD)
-                        self.tally(p, "ate_bread")
+                        self.meal_bread(p, p.home.house["table"])
+                        if p.load == "bread":
+                            return                                                     # seen: one after the other, each with the hand
                     if p.home.food > 2 and self.h < 10:
                         p.home.food -= 1
                         p.box = True
                     p.last_meal = m
-                elif a >= 8 and p.home.plates and not p.n and p.hunger > 0.2:
+                elif a >= (4 if self.lessons else 8) and p.home.plates and not p.n and p.hunger > 0.2:
                     p.home.plates -= 1
                     self.take(p, "bread")
                     self.tally(p, "plate")
         elif w in ("work", "teach"):
             if p.box and self.h >= 12.3:
-                p.box, p.hunger = False, max(0.0, p.hunger - BREAD)
-                self.tally(p, "ate_bread")
+                p.box = False
+                if not (self.table == "seen" and not p.n and self.take(p, "bread")):
+                    p.hunger = max(0.0, p.hunger - BREAD)
+                    self.tally(p, "ate_bread")
             elif p.hunger > 0.5 and p.coins and self.stock:                      # somebody brings bread round from the market, for a coin
                 p.coins, self.stock, p.hunger = p.coins - 1, self.stock - 1, p.hunger - BREAD
                 self.tally(p, "ate_bread")
@@ -669,9 +716,7 @@ class Town:
             if self.age(p) < 14 and self.g.place[p.c] == "park":
                 p.goal = self.rng.choice(self.balls)[0]                         # after the ball
         if p.hunger > 0.5 and p.home.food and p.c in p.home.inside and self.age(p) >= 6 and w != "sleep":       # hungry at home: to the cupboard
-            p.home.food -= 1
-            p.hunger -= BREAD
-            self.tally(p, "ate_bread")
+            self.meal_bread(p, p.home.house["cupboard"])
         if self.age(p) < 6 and p.hunger > 0.35 and self.rng.random() < 0.03 and not p.rest:   # small children ask, as children do
             s = self.rng.choice(("mama", "food", "food"))
             self.say(p, [s], None)
@@ -689,6 +734,9 @@ class Town:
     def errand(self, p):
         """Something somebody does for somebody else."""
         kind, who, end = p.errand[:3]
+        if kind == "meal":
+            self.lesson(p)
+            return
         q = self.people[who] if who is not None else None
         if self.t > end or (q is not None and q.gone is not None):
             self.done(p)
@@ -804,6 +852,99 @@ class Town:
             elif p.c != old:
                 q.c = old
 
+    def lesson(self, p):
+        """The family table in a town with lessons. A parent lays the plates and calls every child by its name; waits a moment; whoever has not come by itself (and is
+        under twelve and at home) is led to the table by the hand, turned towards it and let go; then the parent stays, eats where the child can see it, and waits. Only then
+        do the small ones (under eight, as in every town) get their bread from a hand. Nobody moves a child's hand, nobody tells it what bread is."""
+        m, hh = p.errand[3], p.home
+        house = hh.house
+        spots, table = house["by_table"], house["table"]
+        kids = [k for k in (self.people[i] for i in m["kids"]) if k.gone is None and k.home is hh]
+        if self.t > p.errand[2] or not kids:
+            self.done(p)
+            return
+        if p.load == "bread" and p.n == 1 and p.leading is None:                            # its own bread, seen
+            self.chew(p)
+            return
+        if m["do"] == "call":
+            if not self.walk(p, spots[3]) or p.saying:
+                return
+            if m["i"] < len(kids):
+                k = kids[m["i"]]
+                m["i"] += 1
+                n = min(2 if self.age(k) >= 8 else 1 if self.age(k) >= 3 else 0, hh.food)
+                hh.food, hh.plates = hh.food - n, hh.plates + n
+                self.say(p, speech.fill(self.pick(speech.MEAL), self, p, k), k.id)
+                m["had"][k.id] = k.count.get("plate", 0)
+                return
+            m["do"], m["i"], m["until"] = "wait", 0, self.t + MOMENT
+            m["next"] = "fetch"
+        if m["do"] == "fetch":
+            if p.leading is not None:
+                k = self.people[p.leading]
+                old, goal = p.c, m["goal"]
+                if self.walk(p, goal):
+                    k.c, k.face = goal, next((d for d in range(4) if goal + GO[d] == table), k.face)
+                    self.let_go(p)
+                    m["i"] += 1
+                    if not p.saying and self.lessons is True:
+                        self.say(p, speech.fill(self.pick(speech.SHOW), self, p, k), k.id)
+                elif p.c != old:
+                    k.c = old
+                return
+            if self.t < p.until:                                                            # it said no: a moment
+                return
+            while m["i"] < len(kids):
+                k = kids[m["i"]]
+                a = self.age(k)
+                if 1 <= a < 12 and k.c in hh.inside and k.c not in spots and k.led_by is None and not k.collapsed and not k.out and k.errand is None and m["tries"].get(k.id, 0) < 2:
+                    if abs(k.c % W - p.c % W) + abs(k.c // W - p.c // W) > 1:
+                        self.walk(p, k.c)
+                        return
+                    m["tries"][k.id] = m["tries"].get(k.id, 0) + 1
+                    m["goal"] = spots[m["i"] % 3]
+                    p.leading, k.led_by = k.id, p.id
+                    self.tally(k, "led_table")
+                    if not p.saying:
+                        self.say(p, speech.fill(self.pick(speech.MEAL), self, p, k), k.id)
+                    return
+                m["i"] += 1
+            m["do"], m["next"], m["until"] = "wait", "hand", self.t + PATIENCE
+        if m["do"] == "wait":
+            if self.walk(p, spots[3]):
+                p.face = next((d for d in range(4) if p.c + GO[d] == table), p.face)
+                if p.hunger > 0.2 and hh.food and not p.n:
+                    self.meal_bread(p, table)
+                elif not p.saying and self.lessons is True:
+                    k = next((k for k in kids if k.count.get("plate", 0) > m["had"].get(k.id, 0) and k.id not in m["praised"]), None)
+                    if k is not None:
+                        m["praised"].append(k.id)
+                        self.say(p, speech.fill(self.pick(speech.FED), self, p, k), k.id)
+            if self.t >= m["until"]:
+                m["do"], m["i"] = m["next"], 0
+            return
+        if m["do"] == "hand":
+            while m["i"] < len(kids):
+                k = kids[m["i"]]
+                if self.age(k) < 8 and k.count.get("plate", 0) == m["had"].get(k.id, 0) and k.c in hh.inside and not k.n and not k.collapsed and k.hunger > 0.2 and (hh.plates or hh.food):
+                    if abs(k.c % W - p.c % W) + abs(k.c // W - p.c // W) > 1:
+                        self.walk(p, k.c)
+                        return
+                    if hh.plates and self.age(k) >= 3:
+                        hh.plates -= 1
+                    else:
+                        hh.food -= 1
+                    if self.age(k) < 3:
+                        k.hunger = max(0.0, k.hunger - BREAD)
+                        self.tally(k, "fed")
+                    else:
+                        self.take(k, "bread")
+                        self.tally(k, "given")
+                    if not p.saying:
+                        self.say(p, speech.fill(self.pick(speech.GIVE), self, p, k), k.id)
+                m["i"] += 1
+            self.done(p)
+
     # --- what a family does for its children ------------------------------------------------------------------------------------
     def family(self, hh):
         h, ppl = self.h, [self.people[i] for i in hh.members]
@@ -811,7 +952,7 @@ class Town:
         grown = [p for p in ppl if self.age(p) >= 18 and p.id not in self.outside]
         idle = [p for p in grown if p.errand is None and not p.collapsed and not p.out]
         inside = [p for p in idle if p.c in hh.inside]
-        if kids and idle:
+        if kids and (idle or self.lessons):
             for k in kids:
                 a = self.age(k)
                 if k.led_by is not None or k.collapsed or not idle or any(p.errand and p.errand[1] == k.id for p in grown):
@@ -835,17 +976,22 @@ class Town:
                     job = ("lead", k.id, self.t + 250, hh.house["by_table"][0], "home")
                 elif a < 12 and not home and 18.7 <= h < 22:
                     job = ("lead", k.id, self.t + 250, hh.house["by_table"][0], "home")
-                elif a < 6 and home and 20 <= h < 20.6 and self.g.kind[k.c] != "bed":
+                elif a < (12 if self.lessons else 6) and home and 20 <= h < 20.6 and self.g.kind[k.c] != "bed" or self.lessons and a < 12 and home and k.out and self.g.kind[k.c] != "bed":   # or fell asleep on the floor
                     job = ("lead", k.id, self.t + 40, hh.house["beds"][2 + kids.index(k) % 4], "bed")
                 if job:
                     helper.errand = job
                     idle.remove(helper)
                     inside = [p for p in inside if p is not helper]
             m = self.day * 3 + (0 if h < 10 else 1 if h < 15 else 2)
-            if (7.0 <= h < 7.5 or 19.2 <= h < 19.8 or 12.2 <= h < 12.8 and (self.dow >= 5 or self.storm or self.festival)) and hh.meal != m and inside:
+            if self.lessons and hh.meal != m and not inside and (7.0 <= h < 7.9 or 19.2 <= h < 20.4 or 12.2 <= h < 13.2 and (self.dow >= 5 or self.storm or self.festival)):
+                inside = [p for p in grown if p.c in hh.inside and not p.out and not p.collapsed and p.errand and p.errand[0] in ("play", "come")]      # first the meal, then the play
+            if (7.0 <= h < (7.9 if self.lessons else 7.5) or 19.2 <= h < (20.4 if self.lessons else 19.8) or 12.2 <= h < (13.2 if self.lessons else 12.8) and (self.dow >= 5 or self.storm or self.festival)) and hh.meal != m and inside:
                 hh.meal, hh.plates = m, 0
-                eaters = [k.id for k in kids if self.age(k) >= 3]
-                if eaters:
+                eaters = [k.id for k in kids if self.age(k) >= (1 if self.lessons else 3)]
+                if eaters and self.lessons:
+                    inside[0].errand = ("meal", None, self.t + 90, {"do": "call", "i": 0, "kids": eaters, "had": {}, "tries": {}, "praised": [], "until": 0, "next": None, "goal": -1})
+                    idle = [p for p in idle if p is not inside[0]]
+                elif eaters:
                     inside[0].errand = ("cook", None, self.t + 150, eaters, 0)
                     idle.remove(inside[0])
         if hh.food < 5 * len(ppl) and 9 <= h < 18.5 and not any(p.errand and p.errand[0] == "shop" for p in grown):
