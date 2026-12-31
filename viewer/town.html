@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob's town</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* The town of Cradle in the look of the Living Atlas. Everything shown comes from a recorded life (studies/C3/watch.py). */
+:root{
+  --paper:#f1ebdd; --paper-2:#e6dcc6; --floor:#f8f3e7; --ink:#2c261f; --ink-2:#5f5446; --ink-3:#85785f; --rule:#cbbd9f;
+  --bob:#ab3a20; --field:#dfe0bf; --park:#d3debb; --leaf:#6f8a48; --water:#8fb3c4; --wood:#8a6238; --bubble:#fffdf6;
+  --serif:"EB Garamond",Garamond,"Iowan Old Style",Georgia,serif; color-scheme:light;
+}
+:root[data-mode="night"]{
+  --paper:#0f1721; --paper-2:#192431; --floor:#1b2735; --ink:#e6decd; --ink-2:#b3a996; --ink-3:#8b8372; --rule:#2d3a4b;
+  --bob:#f0855c; --field:#1e2a22; --park:#1b2d25; --leaf:#7f9a62; --water:#2f5a74; --wood:#b08a58; --bubble:#223143; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--bob);outline-offset:3px}
+.page{max-width:1380px;margin:0 auto;padding:20px 24px 32px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:38px;font-weight:500;line-height:1.1;margin:0}
+.about{margin:6px 0 0;color:var(--ink-2);max-width:78ch}
+.days{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 18px;border-bottom:1px solid var(--rule)}
+.days button{padding:4px 0 8px;font-size:20px;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px}
+.days button:hover{color:var(--ink)}
+.days button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--bob)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+canvas{display:block;width:100%;border:1px solid var(--ink-3);cursor:pointer;touch-action:pan-y}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:14px 0 6px}
+.play{min-width:84px;border:1px solid var(--ink);padding:4px 16px 5px;border-radius:3px;background:var(--ink);color:var(--paper);font-size:19px}
+.pick{display:flex;gap:14px;color:var(--ink-2)}
+.pick button{padding:4px 0;border-bottom:1px solid transparent}
+.pick button:hover{color:var(--ink)}
+.pick button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.clock{margin-left:auto;font-size:20px}
+input[type=range]{width:100%;accent-color:var(--bob);margin:4px 0}
+.small{font-size:16px;color:var(--ink-2)}
+aside h2{font-size:25px;font-weight:500;line-height:1.15;margin:0 0 6px}
+aside p{margin:0 0 8px;max-width:46ch}
+section{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule)}
+section h3{font-size:20px;font-weight:600;margin:0 0 6px}
+.gauge{display:grid;grid-template-columns:76px 1fr;gap:4px 10px;align-items:center;font-size:16px;color:var(--ink-2)}
+.gauge div{height:11px;border:1px solid var(--ink-2);border-radius:2px;overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--ink-2)}
+.cells{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:8px 0}
+.cells i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px}
+.said{list-style:none;margin:0;padding:0;font-size:17px;min-height:11.6em}
+.said li{margin-bottom:3px;overflow-wrap:anywhere}
+.said .to{color:var(--bob)}
+.said span{color:var(--ink-3)}
+svg text{font-family:var(--serif);fill:var(--ink-2);font-size:14px}
+@media (max-width:960px){.page{padding-inline:14px}.main{grid-template-columns:minmax(0,1fr);gap:20px}h1{font-size:32px}.days{gap:0 16px}.clock{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1>Bob's town</h1><div class="pick" id="mode"><button data-v="day">Paper</button><button data-v="night">Night</button></div></header>
+  <p class="about">Everybody here follows a script: they work, eat, raise children and talk. One child, Bob, has a learning brain instead. Nobody in the town knows it, and nobody tells him. These are whole days from one recorded life.</p>
+  <div class="days" id="days" role="tablist" aria-label="Days of his life"></div>
+  <div class="main">
+    <div>
+      <canvas id="map" tabindex="0" aria-label="Map of the town. Click a person to follow them."></canvas>
+      <div class="bar">
+        <button class="play" id="play">Play</button>
+        <div class="pick" id="speed" aria-label="Speed"><button data-v="2">Slow</button><button data-v="6">Walking</button><button data-v="25">Fast</button></div>
+        <div class="pick" id="view"><button data-v="near">Close to him</button><button data-v="all">Whole town</button></div>
+        <div class="clock" id="clock"></div>
+      </div>
+      <input type="range" id="time" min="0" max="719" value="0" aria-label="Time of the day">
+      <div class="small" id="note"></div>
+      <section id="life" hidden><div class="two"><div><h3>How much his wiring changed in each year</h3><svg id="moved" viewBox="0 0 340 130" width="100%" role="img"></svg><p class="small" id="movedtext"></p></div><div><h3>How often he fell down from hunger in each year</h3><svg id="falls" viewBox="0 0 340 130" width="100%" role="img"></svg><p class="small" id="fallstext"></p></div></div></section>
+    </div>
+    <aside>
+      <h2 id="who"></h2>
+      <p id="what"></p>
+      <div id="inner">
+        <div class="gauge"><span>Hunger</span><div><i id="hunger"></i></div><span>Tiredness</span><div><i id="tired"></i></div></div>
+        <section><h3>His 24 brain cells</h3><div class="cells" id="cells"></div><p class="small">Red is strongly on, blue strongly off. Nobody chose what a cell stands for.</p></section>
+      </div>
+      <section><h3 id="heard">Said around him</h3><ul class="said" id="said"></ul></section>
+    </aside>
+  </div>
+</div>
+<script>
+const D=/*DATA*/null, G=D.ground, W=G.W, HH=G.H, $=q=>document.getElementById(q), GO={n:-W,e:1,s:W,w:-1};
+const DOES={step:'takes a step',left:'turns left',right:'turns right',hand:'uses his hand',eat:'eats, or tries to',rest:'rests',mama:'says "mama"',papa:'says "papa"',food:'says "food"',hello:'says "hello"',no:'says "no"',play:'says "play"'};
+const STATE=['','carries bread','carries food from the field','is led by the hand','sleeps','has fallen down from hunger',''];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let day=null,t=0,on=false,speed=6,view='near',follow=D.me,last=0,cam=null;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let C={};const colours=()=>{for(const k of ['paper','paper-2','floor','ink','ink-2','ink-3','rule','bob','field','park','leaf','water','wood','bubble'])C[k]=css('--'+k)};
+const hex=ch=>parseInt(ch,36);
+function open(i){
+  day=D.days[i];const n=720;
+  if(!day.pos){
+    day.pos={};day.st={};const J={};for(let k=0;k<day.jumps.length;k+=3)J[day.jumps[k]+'_'+day.jumps[k+1]]=day.jumps[k+2];
+    for(const p of day.people){const a=new Int16Array(n+1);a[0]=p[7];const w=day.way[p[0]];for(let k=0;k<n;k++){const c=w[k];a[k+1]=c==='.'?a[k]:c==='j'?J[k+'_'+p[0]]:a[k]+GO[c]}day.pos[p[0]]=a;day.st[p[0]]=new Uint8Array(n+1)}
+    for(let k=0;k<day.state.length;k+=3){const a=day.st[day.state[k+1]];if(a)a.fill(day.state[k+2],day.state[k]+1)}
+    day.by={};for(const p of day.people)day.by[p[0]]=p;
+    day.words=day.said.map(s=>({k:s[0],who:s[1],to:s[2],w:s[3].split(' ')})).filter(s=>day.by[s.who]);
+  }
+  if(!day.by[follow])follow=D.me;
+  t=0;for(let k=0;k<720;k++)if(k>=195){t=k;break}
+  [...$('days').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));cam=null;draw(true);
+}
+const age=a=>a<1?'newborn':a<2?'1 year':Math.floor(a)+' years';
+D.days.forEach((d,i)=>{const b=document.createElement('button');b.textContent=age(d.age);b.setAttribute('role','tab');b.onclick=()=>open(i);$('days').append(b)});
+const press=(el,v)=>[...el.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+$('speed').onclick=e=>{if(e.target.dataset.v){speed=+e.target.dataset.v;press($('speed'),speed)}};
+$('view').onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;press($('view'),view);cam=null;draw(true)}};
+$('mode').onclick=e=>{const v=e.target.dataset.v;if(v){document.documentElement.dataset.mode=v;press($('mode'),v);colours();draw(true)}};
+$('play').onclick=()=>{on=!on;$('play').textContent=on?'Pause':'Play';if(on&&t>=719)t=0;last=performance.now();if(on)requestAnimationFrame(tick)};
+$('time').oninput=e=>{t=+e.target.value;draw(true)};
+function tick(now){if(!on)return;t=Math.min(719,t+Math.min(.2,(now-last)/1000)*speed);last=now;draw(false);if(t>=719){on=false;$('play').textContent='Play'}else requestAnimationFrame(tick)}
+const cv=$('map'),x=cv.getContext('2d');let S=10,ox=0,oy=0,pw=0,ph=0;
+const SIGNS=[['School',27.5,7.6],['Doctor',48.5,7.6],["Young people's house",13,7.6],['Field',14,18.7],['Market',30,20.6],['Park',31.5,28.7],['Workshop',48.5,17.7],['Office',48.5,27.7]];
+const RAYS=[-100,-75,-50,-25,0,25,50,75,100].map(a=>a*Math.PI/180);
+function at(id,q){const a=day.pos[id],k=Math.floor(q),f=q-k,c=a[k],e=a[Math.min(720,k+1)];let X=c%W,Y=(c/W)|0;const X2=e%W,Y2=(e/W)|0;if(Math.abs(X2-X)+Math.abs(Y2-Y)===1){X+=(X2-X)*f;Y+=(Y2-Y)*f}return[X,Y]}
+const bobFace=k=>+day.face[Math.min(719,k)];
+function draw(jump){
+  const k=Math.min(719,Math.floor(t)),r=devicePixelRatio||1,w=cv.clientWidth,phone=w<560,cols=view==='all'?W:phone?17:30,rows=view==='all'?HH:phone?17:20;
+  const h=Math.round(w*rows/cols);if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px'}
+  S=w/cols;const[fx,fy]=at(follow,t);
+  let tx=view==='all'?0:Math.max(0,Math.min(W-cols,fx-cols/2+.5)),ty=view==='all'?0:Math.max(0,Math.min(HH-rows,fy-rows/2+.5));
+  if(!cam||jump||calm)cam=[tx,ty];else{cam[0]+=(tx-cam[0])*.12;cam[1]+=(ty-cam[1])*.12}
+  ox=cam[0];oy=cam[1];x.setTransform(r,0,0,r,0,0);x.fillStyle=C.paper;x.fillRect(0,0,w,h);
+  const ripe=new Set(day.ripe);for(let i=0;i<day.ripes.length&&day.ripes[i]<k;i+=3)day.ripes[i+2]?ripe.add(day.ripes[i+1]):ripe.delete(day.ripes[i+1]);
+  const x0=Math.max(0,Math.floor(ox)),x1=Math.min(W-1,Math.ceil(ox+cols)),y0=Math.max(0,Math.floor(oy)),y1=Math.min(HH-1,Math.ceil(oy+rows));
+  for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
+    const c=Y*W+X,p=G.place[c],q=G.kind[c],px=(X-ox)*S,py=(Y-oy)*S,s=S+.6;
+    if(p==='farm')x.fillStyle=C.field;else if(p==='park')x.fillStyle=C.park;else if(p==='street')x.fillStyle=C.paper;else if(p==='market')x.fillStyle=C['paper-2'];else x.fillStyle=C.floor;
+    x.fillRect(px,py,s,s);
+    if(q==='plant'){x.strokeStyle=C.leaf;x.lineWidth=Math.max(1,S*.07);x.beginPath();x.moveTo(px+S*.5,py+S*.82);x.lineTo(px+S*.5,py+S*.45);x.stroke();if(ripe.has(c)){x.fillStyle='#c98a1b';x.beginPath();x.arc(px+S*.5,py+S*.36,S*.17,0,7);x.fill()}}
+    else if(q==='tree'){x.fillStyle=C.leaf;x.beginPath();x.arc(px+S/2,py+S/2,S*.55,0,7);x.fill()}
+    else if(q==='pond'){x.fillStyle=C.water;x.fillRect(px,py,s,s)}
+    else if(q==='hedge'){x.fillStyle=C.leaf;x.globalAlpha=.55;x.fillRect(px,py,s,s);x.globalAlpha=1}
+    else if(q==='wall'){const l=G.look[c];x.fillStyle=`rgb(${l[0]*.8|0},${l[1]*.8|0},${l[2]*.8|0})`;x.fillRect(px,py,s,s)}
+    else if(q==='bed'||q==='sickbed'){x.fillStyle=C.bubble;x.strokeStyle=C['ink-3'];x.lineWidth=1;x.fillRect(px+S*.12,py+S*.12,S*.76,S*.76);x.strokeRect(px+S*.12,py+S*.12,S*.76,S*.76)}
+    else if(q){const l=G.look[c];x.fillStyle=l?`rgb(${l})`:C.wood;x.fillRect(px+S*.06,py+S*.06,S*.88,S*.88)}
+  }
+  let balls=null;for(const b of day.balls)if(b[0]<=k)balls=b;if(balls){x.fillStyle='#e0508a';for(let i=1;i<balls.length;i++){x.beginPath();x.arc((balls[i]%W-ox+.5)*S,(((balls[i]/W)|0)-oy+.5)*S,S*.16,0,7);x.fill()}}
+  x.textAlign='center';x.fillStyle=C['ink-2'];x.font=`italic ${Math.max(13,Math.min(19,S*.95))}px ${css('--serif')}`;
+  const home=G.homes[day.by[D.me][5]];for(const[a,X,Y]of[...SIGNS,...(home&&day.by[D.me][5]!=='lodge'?[["Bob's home",home[0],home[1]+(home[1]<22?7:-.6)]]:[])]){const px=(X-ox)*S,py=(Y-oy)*S;if(px>0&&py>12&&px<w&&py<h)x.fillText(a,Math.max(x.measureText(a).width/2+4,Math.min(w-x.measureText(a).width/2-4,px)),py)}
+  const [bx,by]=at(D.me,t),bst=day.st[D.me][k],face=bobFace(k);
+  if(bst!==4&&bst!==5){                                                   // what his nine eye rays meet
+    const here=new Set(day.people.filter(p=>p[0]!==D.me&&day.st[p[0]][k]!==6).map(p=>day.pos[p[0]][k])),dark=day.light[(k/5)|0]<=.3,c0=day.pos[D.me][k],X0=c0%W,Y0=(c0/W)|0,b0=[-Math.PI/2,0,Math.PI/2,Math.PI][face];
+    x.strokeStyle=C.bob;x.globalAlpha=.3;x.lineWidth=1;
+    for(const a of RAYS){let d=.5,X=X0,Y=Y0;for(;d<(dark?4:10);d+=.25){X=Math.round(X0+Math.cos(b0+a)*d);Y=Math.round(Y0+Math.sin(b0+a)*d);if(X<0||Y<0||X>=W||Y>=HH)break;const c=Y*W+X;if(c!==c0&&(G.look[c]||here.has(c)||ripe.has(c)))break}
+      x.beginPath();x.moveTo((bx-ox+.5)*S,(by-oy+.5)*S);x.lineTo((bx-ox+.5+Math.cos(b0+a)*d)*S,(by-oy+.5+Math.sin(b0+a)*d)*S);x.stroke()}
+    x.globalAlpha=1}
+  const dark=1-day.light[Math.min(143,(k/5)|0)];
+  const names=[],order=[day.by[D.me],...day.people.filter(p=>p[0]!==D.me)];
+  for(const p of order){const s=day.st[p[0]][k];if(s===6)continue;const[X,Y]=at(p[0],t),px=(X-ox+.5)*S,py=(Y-oy+.5)*S;if(px<-S||py<-S||px>w+S||py>h+S)continue;
+    const R=S*(p[2]<3?.2:p[2]<8?.26:p[2]<14?.31:.37),me=p[0]===D.me;
+    x.globalAlpha=s===4?.55:1;x.fillStyle=me?C.bob:`rgb(${p[6]})`;x.strokeStyle=C.ink;x.lineWidth=p[0]===follow?2.4:1;x.beginPath();x.arc(px,py,R,0,7);x.fill();x.stroke();
+    if(s===1||s===2){x.fillStyle=s===1?'#e0a53a':'#8fb02b';x.fillRect(px+R*.4,py-R*1.1,S*.22,S*.22)}
+    x.globalAlpha=1;
+    if(me){x.strokeStyle=C.bob;x.lineWidth=2;x.beginPath();x.arc(px,py,Math.max(R+4,9),0,7);x.stroke()}
+    if(view==='near'||me||p[0]===follow){const f=Math.max(13,Math.min(17,S*.42)),y=py+R+f+3;x.font=(me?'600 ':'')+f+'px '+css('--serif');const m=x.measureText(p[1]).width,b=[px-m/2,y-f,m,f];if(me||!names.some(q=>q[0]<b[0]+b[2]&&b[0]<q[0]+q[2]&&q[1]<b[1]+b[3]&&b[1]<q[1]+q[3])){names.push(b);x.fillStyle=me?C.bob:C.ink;x.textAlign='center';x.fillText(p[1],px,y)}}}
+  if(dark>.02){x.fillStyle=`rgba(12,20,44,${.5*dark})`;x.fillRect(0,0,w,h)}
+  const live=day.words.filter(s=>s.k<=k&&k<=s.k+s.w.length+7),boxes=[];let shown=0;
+  live.sort((a,b)=>(b.to===D.me)-(a.to===D.me)||b.k-a.k);
+  const f0=Math.max(13,Math.min(18,S*.5));x.font=f0+'px '+css('--serif');x.textAlign='center';
+  for(const s of live){if(shown>7)break;const[X,Y]=at(s.who,t),px=(X-ox+.5)*S,py=(Y-oy)*S-6;if(px<0||py<0||px>w||py>h)continue;if(view==='all'&&s.who!==follow&&s.to!==D.me&&s.who!==D.me)continue;
+    const text=s.w.slice(0,k-s.k+1).join(' '),m=x.measureText(text).width+14,b=[Math.max(2,Math.min(w-m-2,px-m/2)),py-f0-8,m,f0+9];if(boxes.some(q=>q[0]<b[0]+b[2]&&b[0]<q[0]+q[2]&&q[1]<b[1]+b[3]&&b[1]<q[1]+q[3]))continue;boxes.push(b);shown++;
+    x.fillStyle=C.bubble;x.strokeStyle=s.to===D.me||s.who===D.me?C.bob:C['ink-3'];x.lineWidth=1.2;x.beginPath();x.roundRect(...b,4);x.fill();x.stroke();x.fillStyle=C.ink;x.fillText(text,b[0]+m/2,b[1]+f0+1)}
+  panel(k);
+}
+const cells=$('cells');for(let i=0;i<24;i++)cells.append(document.createElement('i'));
+let shownK=-1,shownF=-1;
+function panel(k){
+  $('time').value=k;const hr=k/30,m=Math.floor(hr%1*60);$('clock').textContent=`${String(Math.floor(hr)).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  if(k===shownK&&shownF===follow)return;shownK=k;shownF=follow;
+  const p=day.by[follow],me=follow===D.me,s=day.st[follow][k],pl=G.place[day.pos[follow][k]],where=pl===p[5]?'at home':pl.startsWith('home')?'in another house':pl==='street'?'in the street':pl==='lodge'?"in the young people's house":pl==='farm'?'in the field':'at the '+pl;
+  $('who').textContent=p[1]+', '+age(p[2]).replace('newborn','newborn');
+  const kin=day.family.indexOf(follow);
+  $('what').textContent=me?`He is ${where} and ${s>=3&&s!==6?STATE[s]:DOES[D.acts[hex(day.act[k])]]}.`:`${kin===0?"Bob's mother":kin===1?"Bob's father":kin>1?"Bob's brother or sister":({child:'A child',student:'Goes to school',retired:'Old, no longer works',clinic:'Doctor',school:'Teacher',market:'Shopkeeper',farm:'Works in the field',workshop:'Works in the workshop',office:'Works in the office'})[p[4]]||'Lives in the town'}. Now ${where}${STATE[s]?', '+STATE[s]:''}.`;
+  $('inner').hidden=!me;
+  if(me){$('hunger').style.width=100*day.hunger[(k/5)|0]+'%';$('tired').style.width=100*day.tired[(k/5)|0]+'%';
+    for(let i=0;i<24;i++){const v=hex(day.cells[k*24+i])/17.5-1;cells.children[i].style.background=v>=0?`rgba(171,58,32,${v})`:`rgba(50,88,150,${-v})`}}
+  $('heard').textContent=me?'Said around him':'Said around '+p[1];
+  const near=s=>{if(s.who===follow||s.to===follow)return true;const a=day.pos[s.who][s.k],b=day.pos[follow][s.k];return G.place[a]===G.place[b]&&Math.abs(a%W-b%W)+Math.abs(((a/W)|0)-((b/W)|0))<=6};
+  const ul=$('said');ul.textContent='';let n=0;for(let i=day.words.length-1;i>=0&&n<7;i--){const s=day.words[i];if(s.k>k||me&&s.who===D.me||!near(s))continue;n++;const li=document.createElement('li'),a=document.createElement('span');a.textContent=day.by[s.who][1]+(s.to&&day.by[s.to]?' to '+day.by[s.to][1]:'')+': ';li.append(a,s.w.join(' '));if(s.to===D.me)li.className='to';ul.append(li)}
+  $('note').textContent=day.weather==='festival'?'Today is the festival in the park.':day.weather==='storm'?'There is a storm; people stay at home.':'Click a person to follow them. The thin lines are what Bob\'s eyes reach.';
+}
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),X=(e.clientX-b.left)/S+ox-.5,Y=(e.clientY-b.top)/S+oy-.5;let best=null,d0=1.6;for(const p of day.people){if(day.st[p[0]][Math.floor(t)]===6)continue;const[a,c]=at(p[0],t),d=Math.hypot(a-X,c-Y);if(d<d0){d0=d;best=p[0]}}follow=best??D.me;draw(false)};
+cv.onkeydown=e=>{if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='Escape'){follow=D.me;draw(false)}};
+function bars(id,v,say){const top=Math.max(...v,1e-9),bw=300/v.length;$(id).innerHTML=v.map((q,i)=>`<rect x="${20+i*bw}" y="${100-90*q/top}" width="${bw-2}" height="${90*q/top}" rx="1.5" fill="var(--ink-2)"><title>Year ${i+1}: ${say(q)}</title></rect>`).join('')+[1,6,12,18,24].filter(y=>y<=v.length).map(y=>`<text x="${20+(y-.5)*bw}" y="118" text-anchor="middle">${y}</text>`).join('')}
+if(D.moved){const m=D.moved,f=D.rows.map(r=>r.collapsed||0);$('life').hidden=false;
+  bars('moved',m,q=>Math.round(100*q)+' of 100');$('movedtext').textContent=`Years of his life. In the first year his wires moved by ${Math.round(100*m[0])} of 100 of their size at birth, in the last by ${Math.round(100*m[m.length-1])}.`;
+  bars('falls',f,q=>q+' times');$('fallstext').textContent='Until 8 food is put into his mouth or hand. From then on it lies on the table and he has to take it himself.'}
+document.documentElement.dataset.mode='day';press($('mode'),'day');press($('speed'),6);press($('view'),'near');colours();
+open(Math.min(2,D.days.length-1));document.fonts&&document.fonts.ready.then(()=>draw(true));addEventListener('resize',()=>draw(true));
+</script>
+</body>
+</html>

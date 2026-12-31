@@ -4,3 +4,4 @@ out/
 pause.json
 *.ckpt.json
 scratch_test/
+viewer/town_*.html
