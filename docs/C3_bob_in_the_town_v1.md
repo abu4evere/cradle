@@ -114,3 +114,5 @@ The section "Inside him" counted moments, not breads: 16 bites in 100 hungry mom
 - The copy that imagines one step ahead, asked of the creator at 17:05, rested on the wrong reading. The question is taken back; it is not built.
 
 **Council (ChatGPT, Gemini; opinions, not sign-off; DeepSeek and Grok not reachable).** Both were given the wrong reading and both found it plausible. ChatGPT: "plausible, but not established", waiting might cost little, so measure what really comes; and he may lack the ability to get bread in the first place (60 of 100 that the one-step copy falls less). Gemini: the reading is right; proved wrong if the copy bites more and still falls as often, because getting food is the real lack (45 to 55 of 100). The measurement they asked for is what overturned the reading.
+
+17:15, `look_see.py`, four towns: he could know it. When he faces the table without bread, his senses tell a laid table from an empty one perfectly (1.00 in all four), by the smell of food; his eyes see only the table. So the plate is there for him, and he does not find it.
