@@ -22,3 +22,19 @@ A yes in 1 and 3 would mean: not too few chances in all, but too far apart, with
 ## The council (21:12; ChatGPT, Gemini, DeepSeek; opinions, not sign-off)
 The reading is supported (3 of 3) but not the only one: his code might not hold the difference (ChatGPT, Gemini), or choosing may block what he knows (DeepSeek). The dose test is the right next step (3 of 3). Missing controls: bread that comes by itself (ChatGPT, DeepSeek: taken), a fixed gap of one step between reach and bite (Gemini: not taken, it would move his hand). More chances cannot fix it if after 1,000 hungry plates nothing changes (3 of 3). Chance that he knows it after 100 / 1,000: ChatGPT 40 / 65, Gemini 35 to 45 / 70 to 80, DeepSeek 25 / 45. 
 Second round (21:17), on rare, full and town, which I added after the trial with brain 311: 3 of 3 say that a yes in 3 must not be read as memory alone. ChatGPT: put the same empty life before the plates (taken: **before**); Gemini: count how many plate moments he still has (taken); DeepSeek: the same gap in an empty room without other learning (not taken: a Bob always learns something). Their numbers for 1 to 4: ChatGPT 90, 50, 75, 65; Gemini 85 to 90, 55 to 65, 70 to 80, 70 to 80; DeepSeek 80, 40, 60, 60.
+
+## What came out (31 December 2026, 22:12; 72 rooms, all reached 100 breads, none left out)
+| at 100 breads | hungry | full | comes | rare | town | before | dice |
+|---|---|---|---|---|---|---|---|
+| **takes** (still copy, within 10 steps) | .69 | .56 | .31 | .22 | .19 | .65 | .34 |
+| second count: he himself, goes with 80 to 119 breads | .87 | .57 | .41 | .43 | .32 | .68 | .34 |
+| plate moments still among his 5,000 | 95 | 94 | 97 | 53 | 10 | 58 | |
+| expected relief after an imagined reach | -.17 | -.04 | -.14 | -.10 | -.02 | -.12 | |
+
+1. **His brain can learn it: yes.** Hungry minus dice +.34 [+.09, +.58]; minus comes +.38 [+.17, +.62]. At 300 breads .97. Not every Bob by 100: four of twelve are still near zero.
+2. **Hunger matters: no** by the line, +.13 [-.15, +.41]; the second count says yes (+.30 +- .14, 11 of 12). Open.
+3. **Being spread out matters: yes.** Hungry minus rare +.47 [+.17, +.75]; before minus rare +.42 [+.19, +.66]. Second count: +.44 +- .14 (12 of 12) and +.25 +- .21 (10 of 12).
+4. **As in the town:** town minus dice -.15 [-.29, +.02]: not above dice, as we saw there.
+
+**What may be said (practice Bobs, a hint).** The same brain that kept nothing of nine years of family meals learns the plate when the same plates come close together, and does not when 720 steps of other life lie between them. It is not the amount of life (before had the same) and not that the moments are gone: rare and before still hold about as many plate moments (53 and 58 of 100).
+**What may not be said.** Rare is always asked 720 steps after its last bread, before right after one. So it can still be either: he never fixes what comes rarely, or he learns it each time and loses it within one gap. That is the next question.
