@@ -27,3 +27,9 @@ Own goes from bread 80 on with a plate within 10 steps: today .33, more .40, cop
 
 ## The open question, for the creator
 What could tell him by himself that he is somewhere else? The council (3 of 3): his surprise about what he sees and about what his own act does, not only about hunger. That changes the memory, so it waits for the creator's yes.
+
+## A look at the two ways before anybody builds them (01:07; `look_kinds.py`, Bobs 312 to 314 in the rare room once more, the same lives step by step; only watching, no line)
+- **Lessons drawn evenly over the kinds of moments** (the council's first choice): the plate moments are 1.38, 1.10 and .82 of 100 of what he still has. Drawn evenly over 16 or 64 groups of his own codes they would be 1.40, .97, .68 and 1.49, .96, .72; over groups dealt by dice 1.39, 1.12, .82. Over the eight kinds he already sorts his moments into for his curiosity: .51, .46, 5.12. **So simple groups do not find the plate moments: evenly would not be evenly** (Grok's trap), in one of three Bobs by luck or not.
+- **Noticing by surprise about the next moment:** over the first five steps his model errs *less* at a laid table than in one more empty house (.0039, .0040, .0046 against .0064, .0055, .0066; a table stands above an empty house in 29, 36 and 36 of 100 pairs). **So plain surprise would ring at the wrong door.**
+- It is not that nothing in him tells them apart: a straight line through his code of the moment tells table from no table in .93, .85, .90 of pairs, through his senses in 1.00.
+So neither way would work in its simplest form. Nothing of it is built.
