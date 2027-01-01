@@ -1,0 +1,8 @@
+today  own goes from bread 80 on 0.33 | 0.38 0.24 0.42 0.30 0.24 0.22 0.08 0.08 0.38 0.72 0.50 0.21 0.06 0.67 0.41 0.64 0.26 0.16 0.12 0.70 0.24 0.48 0.08 0.32 | fewest breads 100
+wide   own goes from bread 80 on 0.88 | 0.81 0.82 1.00 1.00 0.91 0.95 0.95 0.79 0.74 0.91 0.75 0.78 0.86 0.95 0.62 0.95 0.86 1.00 0.95 0.91 0.95 0.95 0.95 0.65 | fewest breads 100
+   wide - today: +0.55 [+0.46, +0.64] yes
+V1 YES
+today  by breads 0 to 100 in steps of 20: 0.27 0.45 0.47 0.39 0.32
+wide   by breads 0 to 100 in steps of 20: 0.35 0.72 0.86 0.89 0.87
+today  goes at laid tables in a life 271, steps spent there 8231, all steps 76271
+wide   goes at laid tables in a life 136, steps spent there 2187, all steps 72027

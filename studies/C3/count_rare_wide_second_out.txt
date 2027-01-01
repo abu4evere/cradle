@@ -1,0 +1,3 @@
+today from 80 on 0.33 | by 20 breads 0.27 0.45 0.47 0.39 0.32 | goes 271, steps in them 8231 | breads, fewest 100
+wide from 80 on 0.88 | by 20 breads 0.35 0.72 0.86 0.89 0.87 | goes 136, steps in them 2187 | breads, fewest 100
+V1 YES +0.55 [+0.45, +0.65] higher in 24 of 24

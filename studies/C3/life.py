@@ -221,7 +221,7 @@ def live(who, town, years, twins=True, log=True, exams=(), **law):
     R = {k: np.zeros((n, *s), d) for k, s, d in (("c", (), np.uint16), ("face", (), np.uint8), ("act", (), np.uint8), ("hunger", (), np.float16), ("tired", (), np.float16), ("coins", (), np.uint16), ("place", (), np.uint8), ("light", (), np.float16),
          ("mum", (), np.uint8), ("dad", (), np.uint8), ("near", (), np.uint8), ("word", (), np.int16), ("who", (), np.int16), ("to_me", (), bool), ("state", (), np.uint8), ("home_food", (), np.uint16), ("table", (), np.uint8), ("plates", (), np.uint8), ("got", (), np.uint16))}
     if ag:
-        R |= {"H": np.zeros((n, 24), np.float16), "E": np.zeros((n, 24), np.float16), "S": np.zeros((n, 97), np.float16), "err": np.zeros(n, np.float16)}
+        R |= {"H": np.zeros((n, ag.cfg.d_z), np.float16), "E": np.zeros((n, ag.cfg.d_z), np.float16), "S": np.zeros((n, 97), np.float16), "err": np.zeros(n, np.float16)}
     last, t0, prev, felt, asked = Counter(), time.time(), None, None, Counter()
     for i in range(n):
         if twins and ag and 3 <= t.age(me) < 18 and me.led_by is None and not me.collapsed and not me.out:
