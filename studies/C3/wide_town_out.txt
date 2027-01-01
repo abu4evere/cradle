@@ -1,0 +1,49 @@
+                                      wide-taught   bob-taught  dice-taught   wide-today    bob-today
+exam 3                                      0.004        0.000        0.158        0.000        0.000
+exam 5                                      0.000        0.000        0.187        0.000        0.000
+exam 8                                      0.000        0.000        0.188        0.000        0.000
+exam 10                                     0.004        0.000        0.163        0.000        0.000
+exam 12                                     0.029        0.000        0.108        0.000        0.000
+exam 14                                     0.004        0.000        0.163        0.000        0.004
+home exam 3                                 0.000        0.000        0.196        0.000        0.000
+home exam 5                                 0.000        0.000        0.154        0.000        0.000
+home exam 8                                 0.000        0.000        0.175        0.000        0.004
+home exam 10                                0.000        0.000        0.183        0.000        0.000
+home exam 12                                0.008        0.000        0.138        0.000        0.004
+home exam 14                                0.000        0.000        0.213        0.000        0.008
+EXAM 12+14                                  0.017        0.000        0.135        0.000        0.002
+falls a year 12-14                          8.208        8.625        8.292        8.250        8.375
+falls a year 8-12                           1.542        2.542        1.292        3.417        2.792
+falls a year 3-8                            0.450        0.500        0.617        0.500        0.983
+plates a year 3-8                           8.333        7.617        8.633        1.583        1.550
+of them not led 3-8                         4.717        4.333        4.767        1.383        1.317
+plates a year 8-12                         13.979        8.958       13.646        3.542        4.708
+of them not led 8-12                        8.792        5.250        8.729        3.188        4.292
+plates a year 12-14                         1.542        0.917        1.208        1.292        0.792
+of them not led 12-14                       1.542        0.875        1.208        1.292        0.792
+at home 12-14                               0.187        0.150        0.144        0.216        0.174
+hunger 12-14                                0.599        0.622        0.614        0.606        0.605
+led to the table a year 3-12               10.398       10.009       10.972        0.000        0.000
+food at home                                0.995        0.993        0.989        0.997        0.997
+goes at a laid table a year 3-8            21.517       20.133       27.500        7.767        5.483
+of them with a plate 3-8                    0.207        0.204        0.181        0.083        0.096
+goes at a laid table a year 8-12           25.667       24.354       34.854       15.354       15.562
+of them with a plate 8-12                   0.231        0.193        0.205        0.152        0.171
+goes at a laid table a year 12-14           3.333        2.500        4.083        3.125        2.583
+of them with a plate 12-14                  0.160        0.272        0.102        0.104        0.128
+T1 exam: wide - today's +0.017 [+0.002, +0.040] | wide - dice -0.119 [-0.150, -0.085] NO
+T2 falls: wide - today's -0.417 [-1.833, +0.833] | wide - dice -0.083 [-2.167, +1.583] NO
+T3 exam: wide taught - wide not taught +0.017 [+0.002, +0.040] not asked, T1 is a no
+beside: exam, wide not taught - today's not taught -0.002 [-0.006, +0.000] | falls, wide taught - wide not taught -0.042 [-2.834, +2.500]
+beside: does teaching do more for the wide brain? (exam) +0.019 [+0.004, +0.042]
+======= SECOND
+wide-taught  exam 0.017 falls a year 8.25
+bob-taught   exam 0.000 falls a year 8.62
+dice-taught  exam 0.135 falls a year 8.29
+wide-today   exam 0.000 falls a year 8.25
+bob-today    exam 0.002 falls a year 8.33
+T1 wide - today's +0.017 [+0.002, +0.040]
+T1 wide - dice -0.119 [-0.150, -0.085]
+T2 wide - today's -0.375 [-1.833, +0.917]
+T2 wide - dice -0.042 [-2.125, +1.625]
+T3 taught - not +0.017 [+0.002, +0.040]
