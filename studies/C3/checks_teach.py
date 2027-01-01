@@ -1,4 +1,4 @@
-"""Checks before the first counted life of the town with parents who teach. python studies/C3/checks_teach.py a|b|c|d arm|e (each alone, side by side; d takes today, seen, ghost, placed, taught)"""
+"""Checks before the first counted life of the town with parents who teach. python studies/C3/checks_teach.py a|b|c|d arm|e (each alone, side by side; d takes today, seen, ghost, placed, taught; f arm town: added 31 December, 19:52)"""
 import sys
 sys.path[:0] = ["D:/cradle", "D:/mindlab", "D:/cradle/studies/C3"]
 import numpy as np
@@ -45,3 +45,11 @@ if which == "d":      # the four towns: food, care, falls of the others, what th
 if which == "e":      # the exam can be passed with this body: the walker who knows the way
     x = L.live("able", int(sys.argv[2]), 14, False, False, (3, 5, 8, 10, 12, 14))
     print("e the walker's exam, steps until the plate:", [(r["age"], sum(v is not None for v in r["exam"]), max(v or 0 for v in r["exam"])) for r in x["rows"] if "exam" in r])
+if which == "f":      # no family's cupboard or table ever holds less than nothing (the fault of 31 December: a small child was fed out of an empty cupboard)
+    arm, town = sys.argv[2], int(sys.argv[3])
+    b = N.Newcomer(30, **LAW[arm]); b.odd = None; b.reset(town); d, low, seen = np.random.default_rng([town, 5]), 0, set()
+    for i in range(14 * YEAR):
+        b.step(int(d.integers(12)))
+        bad = [hh.house["name"] for hh in b.town.homes if hh.food < 0 or hh.plates < 0]
+        low += bool(bad); seen |= set(bad)
+    print("f", arm, town, "steps with a family below zero:", low, "| families:", len(seen))

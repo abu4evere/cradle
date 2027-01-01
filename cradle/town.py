@@ -930,7 +930,7 @@ class Town:
                     if abs(k.c % W - p.c % W) + abs(k.c // W - p.c // W) > 1:
                         self.walk(p, k.c)
                         return
-                    if hh.plates and self.age(k) >= 3:
+                    if hh.plates and (self.age(k) >= 3 or not hh.food):                    # an empty cupboard: from the plates
                         hh.plates -= 1
                     else:
                         hh.food -= 1
