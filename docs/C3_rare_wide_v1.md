@@ -12,3 +12,9 @@ The rare room, unchanged, until 100 breads. **today**, and **wide** (every layer
 Yes: width gives some room to rare things. No: more numbers alone do not keep the everyday from washing a rare lesson out; then the way is not size.
 
 **My guess:** 30 of 100 for yes.
+
+**The council before the run (1 January, about 15:35, opinions, not sign-off).** V1: ChatGPT 40, Gemini 25 to 35, DeepSeek 30; Grok no answer (free limit).
+- ChatGPT: who fails stays longer at the table, so the two do not practise equally much; give both the same timed chances. Taken over in part: the goes and steps spent at laid tables are shown beside. The room itself stays, or it could not be laid beside .33 and .75 from before. The extra practice goes to the weaker one, so it can hide a gain but not make one.
+- Gemini: if wide fails one cannot tell "cannot keep it" from "learns too slowly". The steps of 20 breads beside show whether he ever had it.
+- DeepSeek feared that a Bob carries something from one life into the other. He does not: each life starts from birth with the same dice, in its own program.
+- ChatGPT: a no would not show that size cannot help, only this size with this way of learning. So it is.

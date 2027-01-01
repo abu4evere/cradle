@@ -35,3 +35,5 @@ if __name__ == "__main__":
         print("V1", "YES" if K.line("wide - today", T["wide"] - T["today"]) else "NO")
         for a in ARMS:
             print(f"{a:6s} by breads 0 to 100 in steps of 20:", *(f"{np.mean([share(R[a, i], b, b + 20) for i in BOBS]):.2f}" for b in range(0, 100, 20)))
+        for a in ARMS:
+            print(f"{a:6s} goes at laid tables in a life {np.mean([len(R[a, i]['goes']) for i in BOBS]):.0f}, steps spent there {np.mean([sum(g[3] for g in R[a, i]['goes']) for i in BOBS]):.0f}, all steps {np.mean([R[a, i]['steps'] for i in BOBS]):.0f}")
