@@ -15,3 +15,15 @@ A yes in R0 and a no in R1 would mean: the right kind of memory, but it does not
 
 ## The council (22:44; ChatGPT, Gemini, DeepSeek; opinions, not sign-off)
 R1 35, 25 to 30, 30. R2 25, 20 to 25, 25. R3 20, 20 to 30, 25. Taken over: **told** (Gemini, DeepSeek); a rare room in which he does not learn during the gaps (ChatGPT) is the same as the first brain of told. Asked what could tell him of a new situation without us writing what a table is, 3 of 3: his surprise about what he sees and about what his own act does, not only about hunger. That would be a change of the memory and is not made here.
+
+## What came out (1 January 2027, 00:57; 72 lives, all 100 breads, none left out; two counts agree on every line)
+Own goes from bread 80 on with a plate within 10 steps: today .33, more .40, copies .22, bank .33, shared .33, **told .75** (random moves: a still dice took the plate in .34 of the questions of the plate room, asked in another way).
+- **R0 yes:** told - today +.42 [+.29, +.55], higher in 11 of 12.
+- **R1 no, R2 no:** bank - today and shared - today are 0 to the last digit: all 24 lives kept **one** brain. The v27 memory never noticed that laid tables and empty houses are two situations, so it lived today's life again, go by go.
+- **R3 no:** more - today +.07 [-.03, +.18]. Copies: -.10 [-.21, .00], if anything worse.
+
+**What may be said (practice Bobs, a hint).** What comes rarely can be learned by today's brain if what he lives in between does not write on the same wires. None of the memories we have notices this kind of change by itself. Told is no memory: somebody says which brain is his now, and its first brain lives nearly the close room, so a yes was to be expected (my guess 90); it is a ceiling, not a cure.
+**Seen, no line:** today's goes by breads 0 to 100 in steps of 20: .26, .44, .44, .38, .31. He seems to learn a little first and not to get further.
+
+## The open question, for the creator
+What could tell him by himself that he is somewhere else? The council (3 of 3): his surprise about what he sees and about what his own act does, not only about hunger. That changes the memory, so it waits for the creator's yes.
