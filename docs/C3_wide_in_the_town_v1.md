@@ -2,7 +2,7 @@
 Written 1 January 2027, before the first life. Practice Bobs only, brains 68,000,000 + town, a look, never a claim. The main Bob is not changed. The town is that of `C3_parents_who_teach_v1.md`, no new law. It stands under the creator's yes of today to the wider brain on new practice Bobs, and their wish to see whether he can learn among people.
 
 ## Why
-In the town today's Bob kept nothing of nine years of family meals (exam .002, a body moved by dice .196). In the small rooms the cause looked like this: plates that come rarely never become a skill in him. This morning's wider brain learns them in the rare room (.88 against .33, `C3_rare_wide_v1.md`). Does it carry over to the real town, where plates are rarer still (a few a year by himself), there are 12 acts, and everything else goes on around him?
+In the town today's Bob kept nothing of nine years of family meals (exam .002, a body moved by dice .196). In the small rooms the cause looked like this: plates that come rarely never become a skill in him. A wider brain learns them in the rare room (.88 against .33, `C3_rare_wide_v1.md`). Does it carry over to the real town, where plates are rarer still (a few a year by himself), there are 12 acts, and everything else goes on around him?
 
 ## The lives
 12 new towns, 137 to 148, 14 years each. Five lives in every town: **wide taught**, **today taught**, **dice taught** (random moves), **wide** and **today** in the ordinary town without lessons. Wide = every layer twice as wide, nothing else. The exam as before: a frozen copy alone in a strange house, hunger .5, three plates, 100 steps, 20 tries.
