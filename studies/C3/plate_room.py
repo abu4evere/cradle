@@ -3,6 +3,7 @@ He is 8, alone in a house of the town, and begins every go in front of a laid ta
   hungry  hunger .5 at the start; reaching gives the bread, as in the town     full   the same, but hunger .1, as at most meals in the town
   comes   hunger .5; reaching gives nothing, the bread comes into his hand by itself (.08 a step while he faces the plates): as much bread and plates, and not his doing
   rare    as hungry, but after every bread he lives 720 steps in such a house with an empty table and little hunger (in the town about 10 plates a year = one in 720 steps)     town    both: rare and full
+  before  the same life as rare, but all the empty houses come first (100 x 720 steps) and then the breads close together (asked for by ChatGPT)
 At 0, 10, 30, 100 (and, where it is quick, 300) breads a still copy is asked in 12 places, hunger .5 (look_reach.py's questions): the hunger he expects from eating now | after an imagined reach, back to the table | front | with bread really in hand;
 how far the imagined reach brings his picture towards bread in hand (0 = not at all, 1 = all the way); and whether he takes the plate within 10 steps when nothing pulls him.
   python plate_room.py one ARM I MAXSTEPS | run WORKERS | show"""
@@ -15,7 +16,7 @@ import numpy as np
 import life as L
 from cradle.town import ACTIONS, DAY, GO, HOUR, YEAR, Household
 
-ARMS, DOSES, BOBS, LONG, GOES = ("hungry", "full", "comes", "rare", "town"), (0, 10, 30, 100, 300), range(12, 24), 120_000, 40
+ARMS, DOSES, BOBS, LONG, GOES = ("hungry", "full", "comes", "rare", "town", "before"), (0, 10, 30, 100, 300), range(12, 24), 120_000, 40
 HAND, EAT, OUT = ACTIONS.index("hand"), ACTIONS.index("eat"), L.OUT.parent / "out_plate"
 
 
@@ -85,11 +86,30 @@ def live(arm, i, most=LONG):
     sides = [(h, c) for h in g.homes for c in h["by_table"]]
     places = [sides[j] for j in np.random.default_rng([seed, 4]).choice(len(sides), 12, replace=False)]
     out, had, steps, goes, log = [], 0, 0, 0, []
-    todo = list(DOSES[:4] if arm in ("rare", "town") else DOSES)
+    todo = list(DOSES[:4] if arm in ("rare", "town", "before") else DOSES)
     far = [(h, c) for h in g.homes for c in h["inside"]]
+    when = []
+
+    def elsewhere(steps):
+        for _ in range(8):                                                               # the rest of life: 8 x 90 steps, nothing on the table
+            h, c = far[int(d.integers(len(far)))]
+            begin(b, hh, h, h["by_table"][0], .1)
+            hh.plates, b.me.c, b.me.face = 0, c, int(d.integers(4))
+            o = b.obs()
+            for j in range(90):
+                a = him.act(o)
+                o2 = b.step(a)
+                o2 = Obs(o2.senses, o2.needs, j == 89)
+                him.learn(o, a, o2)
+                o, steps = o2, steps + 1
+        return steps
+
+    for _ in range(100 if arm == "before" and most > 9_000 else 0):
+        steps = elsewhere(steps)
     while True:
         if had >= todo[0] or steps >= most:
-            out.append(dict(breads=had, steps=steps, goes=goes, **ask(him, twin, b, hh, places)))
+            kept = him.memory()[2] if steps else np.zeros(0, bool)
+            out.append(dict(breads=had, steps=steps, goes=goes, still=int(kept[when].sum()) if when else 0, moments=len(kept), **ask(him, twin, b, hh, places)))
             todo.pop(0)
             if not todo or steps >= most:
                 break
@@ -109,6 +129,7 @@ def live(arm, i, most=LONG):
             steps += 1
             if held is None and me.load == "bread":
                 had += 1
+                when.append(steps - 1)
                 first = first or k + 1
             hh.plates = max(hh.plates, 1)
             end = me.count.get("ate_bread", 0) > ate0 or k + 1 == GOES
@@ -118,17 +139,7 @@ def live(arm, i, most=LONG):
             if end:
                 break
         if arm in ("rare", "town") and me.count.get("ate_bread", 0) > ate0:
-            for _ in range(8):                                                           # the rest of life: 8 x 90 steps, nothing on the table
-                h, c = far[int(d.integers(len(far)))]
-                begin(b, hh, h, h["by_table"][0], .1)
-                hh.plates, me.c, me.face = 0, c, int(d.integers(4))
-                o = b.obs()
-                for j in range(90):
-                    a = him.act(o)
-                    o2 = b.step(a)
-                    o2 = Obs(o2.senses, o2.needs, j == 89)
-                    him.learn(o, a, o2)
-                    o, steps = o2, steps + 1
+            steps = elsewhere(steps)
         log.append([had, first or 0, k + 1, int(me.count.get("ate_bread", 0) > ate0)])
     return dict(arm=arm, i=i, asked=out, goes=log, sec=round(time.time() - t0, 1))
 
@@ -161,4 +172,4 @@ if __name__ == "__main__":
                     continue
                 x = np.array([v["front"] - v["back"] for v in q])
                 m = x[np.random.default_rng(7).integers(len(x), size=(20000, len(x)))].mean(1)
-                print(f"{a:7s}{n:5d} breads ({len(q)} Bobs) " + " ".join(f"{k} {np.mean([v[k] for v in q]):6.2f}" for k in ("empty", "back", "front", "real", "way_back", "way_front", "place", "takes")) + f" | front - back {x.mean():+.3f} [{np.percentile(m, 2.5):+.3f}, {np.percentile(m, 97.5):+.3f}]")
+                print(f"{a:7s}{n:5d} breads ({len(q)} Bobs) " + " ".join(f"{k} {np.mean([v[k] for v in q]):6.2f}" for k in ("empty", "back", "front", "real", "way_back", "way_front", "place", "takes", "still")) + f" | front - back {x.mean():+.3f} [{np.percentile(m, 2.5):+.3f}, {np.percentile(m, 97.5):+.3f}]")
