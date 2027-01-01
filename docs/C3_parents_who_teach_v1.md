@@ -40,3 +40,21 @@ Families do not cook at every meal: parents are away, or asleep from tiredness; 
 ## Correction, 31 December, 19:54: a fault in the lessons, found before anything was counted
 Four lives stopped with an error (Bob placed 127, 128, 129; dice taught 129). Cause: at the family table a child under 3 was fed from the cupboard even when it was empty and only plates were left, so the cupboard went below zero, and in the town's code a family below zero never runs out of bread. In check town 2 this happened to 3 families, in 2,234 steps of 14 years. Repaired: an empty cupboard means the small child is fed from the plates. New check f (`checks_teach.py`): no family below zero in 14 years, taught and placed (towns 2, 4, 5, 6); the old town is still unchanged (check a).
 All lives in towns with lessons (Bob taught, Bob placed, dice taught) are lived again in the same towns, also the 23 that had finished, because other families in them may have had bread without end. The 23 are kept in `out_teach/before_fix_2026-12-31/`; no exam, fall or plate of any life had been looked at. Today, seen and ghost do not use the lessons and stay. Lines and guesses are the same.
+
+## What came out (31 December 2026, 20:54; 84 lives, towns 125 to 136, none left out)
+| | Bob today | Bob seen | Bob ghost | Bob placed | Bob taught | dice today | dice taught |
+|---|---|---|---|---|---|---|---|
+| exam in a strange house, 12 and 14 (plates of 1) | .000 | .004 | .002 | .002 | .002 | .196 | .196 |
+| falls a year, 12 to 14 | 8.25 | 8.42 | 8.54 | 8.92 | 7.75 | 7.79 | 7.46 |
+| plates a year taken without being led, 3 to 8 | .70 | .48 | .67 | 3.18 | 2.47 | 1.30 | 3.75 |
+| the same, 12 to 14 | .96 | .88 | .25 | .71 | 1.38 | 1.29 | 1.42 |
+
+- **A: no.** Taught minus today +.002 [.000, +.006]; taught minus dice -.194 [-.227, -.158].
+- **B: no.** Seen minus today +.004 [.000, +.010]; seen minus dice -.192 [-.227, -.156]; seen minus ghost +.002 [-.004, +.008].
+- **C: no.** Falls 12 to 14: taught minus today -.50 [-2.21, +1.25]; taught minus dice in the taught town +.29 [-1.25, +2.00].
+- **D** is not asked, because A is a no.
+- Second count, from the lists of tries and the step-by-step record instead of the yearly sums: the same exam shares and the same falls in all seven towns.
+
+**What may be said.** Being brought to the table about ten times a year for nine years, shown, named and waited for gave him many more plates while he was led; when the help ended nothing of it was left that we can measure. While he was led he fell less often than today's Bob (.53 a year against .88 from 3 to 8, 2.19 against 3.52 from 8 to 12; no line was written for this), but dice fell less often too: the help fed the body.
+**A limit of the exam.** The copy in the exam is frozen and nothing pulls him (no curiosity), so he can do worse than dice by repeating one move; the zeros say that his own plan does not lead him to a plate, not that he is worse than chance in life. In life itself (line C), with everything on, he is not different from dice.
+Why, is looked at next (`look_exam.py`, a look afterwards, no line).
