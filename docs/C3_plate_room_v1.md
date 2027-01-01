@@ -1,0 +1,23 @@
+# The plate room: how many times must it happen before he knows that reaching gives bread?
+Written 31 December 2026 before the first counted room. Practice Bobs only, a look, never a claim. The main Bob is not changed, no new law: the house, the table, the hand and the bread are the town's own.
+
+## Why (looks after the second look of C3, `C3_parents_who_teach_v1.md`; no lines were written for them)
+- The exam again, far from the table and right in front of it, with and without the pull of curiosity (`look_exam.py`, taught towns 125 and 126): at 10 no plate in 20 tries in any of the four ways in either town; he bites with empty hands, turns, calls, plays. The same lives to the last step.
+- His own expectation (`look_reach.py`, taught towns 125 to 129, at 8 and 10, hunger .5, change of hunger if he eats): with empty hands -.09; after an imagined reach for the plate -.09; the same with his back to the table -.10; after a real reach, bread in hand, -.28; truth -.35. Real minus imagined reach -.20 +- .06, in 5 of 5 towns. **He knows what bread in the hand does; he does not know that reaching gives bread.** Reaching is 7th of his twelve acts.
+- In the taught town he was hungry (over .3) at 14 of 100 plates from 3 to 8 and at 34 from 8 to 12.
+
+## The rooms
+He is 8, alone in a house of the town, in front of a laid table, empty hands; a go ends when he has eaten or after 40 steps. Brains 66,000,312 to 323, 12 in each room.
+**hungry** (.5), **full** (.1, as at most meals in the town), **comes** (hungry; reaching gives nothing, bread comes by itself: asked for by ChatGPT and DeepSeek), **rare** (hungry, but after every bread 720 steps of life in houses with nothing on the table: one plate in 720 steps is what the taught town gave), **town** (rare and full together).
+Asked at 0, 10, 30, 100 breads (and 300 where it is quick). Main measure, **takes**: does a still copy that nothing pulls take the plate within 10 steps from in front of the table, hunger .5, 12 places (dice: .34)? Beside it his expectations.
+
+## Lines at 100 breads (95 of 100 interval over the 12 Bobs)
+1. **His brain can learn it:** hungry takes above .34 AND above comes.
+2. **Hunger matters:** hungry above full.
+3. **Rarity matters:** hungry above rare.
+4. **As in the town:** town not above .34 would copy what we saw.
+Guesses (of 100): 1: 85 (a trial with brain 311, not counted, learned it within 30 breads), 2: 40, 3: 65, 4: 65.
+A yes in 1 and 3 would mean: not too few chances in all, but too far apart; he loses or never fixes what comes rarely. Then the memory is the place to look, and the town is a test for it.
+
+## The council (21:12; ChatGPT, Gemini, DeepSeek; opinions, not sign-off)
+The reading is supported (3 of 3) but not the only one: his code might not hold the difference (ChatGPT, Gemini), or choosing may block what he knows (DeepSeek). The dose test is the right next step (3 of 3). Missing controls: bread that comes by itself (ChatGPT, DeepSeek: taken), a fixed gap of one step between reach and bite (Gemini: not taken, it would move his hand). More chances cannot fix it if after 1,000 hungry plates nothing changes (3 of 3). Chance that he knows it after 100 / 1,000: ChatGPT 40 / 65, Gemini 35 to 45 / 70 to 80, DeepSeek 25 / 45. **rare**, full and town are my own addition after a first trial, the council has not seen them.
