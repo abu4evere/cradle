@@ -29,4 +29,8 @@ def say(name, d):
 
 
 say("H1", [part(a, 0, 10) - part(f, 0, 10) for a, f in zip(V["again", "back"], V["first", "back"])])
-say("H2", [part(b, 0, 5) - part(t, 20, 30) for b, t in zip(V["again", "back"], V["again", "town"])])
+still = lambda a, m: [json.loads((here / f"{a}_{i}.json").read_text())["still"][m]["takes"] for i in bobs]  # noqa: E731
+for a in ("again", "first"):
+    print(a, "a still copy takes", {m: round(sum(still(a, m)) / 12, 3) for m in ("before", "town 1", "town 30", "back 1", "back 30")})
+say("H2", [b - t for b, t in zip(still("again", "back 1"), still("again", "town 30"))])
+say("H3", [a - f for a, f in zip(still("again", "back 1"), still("first", "back 1"))])
