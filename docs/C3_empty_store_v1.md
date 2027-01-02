@@ -21,3 +21,19 @@ C1 above 0: ChatGPT 85 (10:58; Grok was asked too, its free limit was reached). 
 
 Signed off by the assistant under the creator's yes of this morning. Chance that it is valid and answers its question: 88 of 100.
 `studies/C3/cut.py run`, `cut.py count`; the second count, written before: `studies/C3/count_cut_second.py`. A trial Bob, 66,000,450, is never counted.
+
+## What came out (12:11; 12 lives, counted twice, the same numbers; `studies/C3/cut_out.txt`)
+
+| | 1-5 | 6-10 | 11-15 | 16-20 | 21-25 | 26-30 | rounds 11 to 30 |
+|---|---|---|---|---|---|---|---|
+| young | .23 | .50 | .40 | .60 | .77 | .78 | .64 |
+| cut | .30 | .38 | .40 | .35 | .48 | .57 | .45 |
+| quiet | .18 | .28 | .23 | .32 | .35 | .28 | .30 |
+
+- **C1 yes**: cut minus quiet +.15 [+.02, +.28], 9 of 12 Bobs above, 3 below. The lower end is close to 0: the answer is yes, and its size is uncertain.
+- **C2 yes**: young minus cut +.19 [+.06, +.30], 9 of 12 above, 2 even, 1 below.
+- Beside: a still copy takes the plate after the lesson .81 (young), .60 (cut), .14 (quiet). The size of his value numbers at the end: .66 (young), 1.03 (cut), 1.08 (quiet).
+
+So it is both. His store of old moments makes him a worse learner, and the numbers of his brain do too; neither alone explains it. With an empty store he also relives each new moment more often, so C1 speaks of the store as a whole and not only of old moments that disturb him.
+
+What follows for the cure: a Bob who only changes his numbers less on quiet days may be mended in one half, because his store still fills up with quiet days. Both halves have to be looked at.
