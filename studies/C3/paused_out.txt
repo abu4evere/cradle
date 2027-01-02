@@ -1,0 +1,12 @@
+young  by 5 rounds 0.23 0.50 0.40 0.60 0.77 0.78 | a bread in 0.99 of the rounds | a still copy takes before 0.27 after 0.81
+paused by 5 rounds 0.25 0.53 0.70 0.55 0.72 0.72 | a bread in 0.99 of the rounds | a still copy takes before 0.27 after 0.81
+quiet  by 5 rounds 0.18 0.28 0.23 0.32 0.35 0.28 | a bread in 0.98 of the rounds | a still copy takes before 0.06 after 0.14
+   Z1 rounds 11 to 30: paused - quiet: +0.38 [+0.26, +0.48] yes
+beside:
+   rounds 11 to 30: young - paused: -0.03 [-0.08, +0.02] no
+--- the second count
+young [0.233, 0.5, 0.4, 0.6, 0.767, 0.783]
+paused [0.25, 0.533, 0.7, 0.55, 0.717, 0.717]
+quiet [0.183, 0.283, 0.233, 0.317, 0.35, 0.283]
+Z1 paused - quiet: +0.375 [+0.263, +0.479] yes | Bobs above, at, below 0: 11 0 1
+beside young - paused: -0.033 [-0.075, +0.013] no | Bobs above, at, below 0: 3 1 8
