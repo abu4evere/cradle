@@ -1,0 +1,12 @@
+stay  by 10 rounds 0.78 0.75 0.69 0.71 0.73 0.71 | last 20, each Bob 0.90 0.95 0.90 0.65 0.80 0.40 0.60 0.50 0.70 0.70 1.00 0.55 | rounds with a bread 1.00 | goes more 0.3 | breads before 100 | own plates in the town 0.0
+moved by 10 rounds 0.59 0.34 0.29 0.27 0.28 0.28 | last 20, each Bob 0.40 0.40 0.15 0.20 0.40 0.15 0.05 0.65 0.30 0.30 0.20 0.20 | rounds with a bread 0.96 | goes more 1.8 | breads before 100 | own plates in the town 20.9
+before the change, first go after the other life, from bread 80 on: 0.88
+   G1 last 20 rounds: stay - moved: +0.44 [+0.30, +0.56] yes
+   G2 first 10 - last 20: moved - stay: +0.25 [+0.04, +0.44] yes
+beside:
+   first 10 rounds: stay - moved: +0.18 [+0.01, +0.36] yes
+==== second
+stay [0.775, 0.75, 0.692, 0.708, 0.733, 0.708]
+moved [0.592, 0.342, 0.292, 0.267, 0.283, 0.283]
+G1: +0.438 [+0.296, +0.558] yes | Bobs above, at, below 0: 11 0 1
+G2: +0.254 [+0.042, +0.442] yes | Bobs above, at, below 0: 10 0 2

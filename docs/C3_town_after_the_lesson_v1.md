@@ -25,3 +25,20 @@ What it cannot tell: whether the lesson is gone from the numbers of his brain, o
 `studies/C3/town_after.py`; the second count, written before, `studies/C3/count_town_after_second.py`. One Bob was tried for the code and is never counted (66,000,424, 6 breads, 4 rounds, both arms: the same life up to the change).
 
 Signed off by the assistant under the creator's word of 1 January (small practice rooms with practice Bobs and no new law): chance that it is valid and answers its question, 75 of 100.
+
+## What came out (2 January 2027, 04:25; 24 lives, counted twice, `studies/C3/town_after_out.txt`)
+How often the first go after his other life was right, by tens of rounds (before the change: .88 in both):
+
+| rounds | 1-10 | 11-20 | 21-30 | 31-40 | 41-50 | 51-60 |
+|---|---|---|---|---|---|---|
+| stay, the empty houses between | .78 | .75 | .69 | .71 | .73 | .71 |
+| moved, the town between | .59 | .34 | .29 | .27 | .28 | .28 |
+
+- **G1 yes:** last 20 rounds, stay minus moved, +.44 [+.30, +.56]; 11 of 12 Bobs.
+- **G2 yes:** it goes down step by step: moved falls by .25 more than stay [+.04, +.44]; 10 of 12 Bobs. Already in the first ten rounds the gap is +.18 [+.01, +.36].
+
+So, by the words of the plan: **the life of the town wears down even a lesson that he has.** He had it as firmly as any Bob here (100 breads, .88), and after about ten to twenty stretches of town life little of it shows. It stops falling at about .28, which is where the Bobs stand who tried to learn it in the town from the beginning (.27, `C3_right_after_a_bread_v1.md` and the ladder). One stretch alone took nothing away that we could see; many do.
+
+Both guesses of all four came true (mine 70 and 50).
+
+What it does not say. Not whether the lesson is gone from his brain or only does not come out. Not which part of the town does it: the people, the other houses, the other food, or the plates that he took in the town (about 21 a life). The moved Bobs also had a little less practice (a bread in .96 of the rounds, 1.8 more goes), which can make the gap somewhat larger. Practice Bobs, the wider brain, a look.
