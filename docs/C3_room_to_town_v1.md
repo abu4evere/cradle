@@ -31,3 +31,28 @@ Three single questions and one sum; with 12 Bobs a small difference (below about
 **The council before the run (18:44; ChatGPT, Gemini, DeepSeek; opinions, not sign-off; Grok not asked, its free limit).** ChatGPT: a harder place to live is not the same as learning less; so one test for all at the end (taken over). Gemini: one difference alone may do nothing and two together much; so `all` is there, and if it comes to that, the pairs later. DeepSeek: count what each rung really got (goes, steps and breads are shown beside); today's Bob and dice on every rung: not done, the question is what takes the lesson from the brain that had it.
 
 Signed off by the assistant under the creator's word of 1 January ("yes test the wider brain on new practice Bobs", small practice rooms with practice Bobs and no new law): chance that it is valid and answers its question, 70 of 100.
+
+## What came out (2 January 2027; 60 lives, counted twice, both counts agree; `studies/C3/ladder_out.txt`)
+| | room | full | anywhere | life | all |
+|---|---|---|---|---|---|
+| **table** (hungry, beside the table, plate within 10 steps) | .83 | .16 | .47 | .21 | .20 |
+| **far** (hungry, anywhere, plate within 100 steps) | .57 | .12 | .42 | .06 | .06 |
+| own goes from bread 80 on | .84 | .22 | .25 | .27 | .10 |
+| still copy | .74 | .04 | .35 | .04 | .19 |
+| exam of the town | .03 | .00 | .04 | .00 | .00 |
+| breads | 100 | 100 | 100 | 100 | 66 |
+| goes until then | 124 | 281 | 230 | 277 | 755 |
+
+- **D1 yes** (full): +.67 [+.54, +.78]. **D2 yes** (anywhere): +.36 [+.24, +.47]. **D3 yes** (life): +.62 [+.49, +.72]. **D4 yes** (all): +.62 [+.56, +.69].
+- By the rule written before: **each of the three alone is enough to take much of the lesson away.** Nearly full, or the life of the town in between, and about as little is left as with all three together.
+- Guesses (D1, D2, D3, D4): mine 30, 35, 50, 75, much too low for the single ones. ChatGPT 40, 75, 80; DeepSeek 55, 70, 45.
+
+**What may be said:** that plates are rare does not explain the town alone. How he practises (hungry or full, from where) and what he lives in between both matter.
+
+**What may not be said.**
+- Not why. Full: less relief per bread is one reason, but a full Bob may also try other things and see other places; he practised full and was tested hungry. Life: the lesson may be washed out, or never learned there.
+- Not that forgetting is shown. Not that the three add up: they meet at the same low place.
+- Not that a rung is above or below dice: dice were not measured on the rungs.
+- `anywhere` changed two things, where he begins and how long he may try. `all` got 66 breads, not 100.
+
+**The council on the reading (00:10; ChatGPT, Gemini, DeepSeek; opinions, not sign-off; Grok: free limit).** All three: the differences hurt, the reason is open. All three name the same cheapest next look: ask him right after a bread and again after the 720 steps of town life. High and then low is forgetting; low both times is never learned. They want still copies for it. That does not fit what we saw above (a still copy of a Bob who takes the plate nine times of ten got .04), so the question should go to copies that live on and learn.
