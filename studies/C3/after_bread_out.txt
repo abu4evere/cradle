@@ -1,0 +1,17 @@
+--- first count
+room  later 0.81 | 0.81 0.56 0.56 1.00 0.94 0.75 0.88 1.00 0.81 0.94 1.00 0.44 | now 0.82 | 0.81 0.50 0.62 0.94 0.88 0.81 0.75 1.00 0.94 1.00 1.00 0.62 | rounds with a bread 1.00 | goes more 0.2 | breads before 100
+life  later 0.26 | 0.06 0.25 0.56 0.25 0.25 0.31 0.00 0.00 0.44 0.50 0.50 0.00 | now 0.27 | 0.06 0.25 0.25 0.38 0.50 0.19 0.12 0.19 0.44 0.44 0.44 0.00 | rounds with a bread 0.84 | goes more 3.7 | breads before 100
+   E1 life: now - later: +0.01 [-0.07, +0.09] no
+   E2 (now - later) in life - the same in room: -0.01 [-0.11, +0.11] no
+   E3 now: room - life: +0.55 [+0.46, +0.64] yes
+beside:
+   room: now - later: +0.02 [-0.03, +0.06] no
+   later: room - life: +0.55 [+0.40, +0.69] yes
+--- second count
+room later 0.807
+room now 0.823
+life later 0.26
+life now 0.271
+E1: +0.010 [-0.073, +0.089] no | Bobs above, at, below 0: 4 4 4
+E2: -0.005 [-0.120, +0.109] no | Bobs above, at, below 0: 5 1 6
+E3: +0.552 [+0.464, +0.635] yes | Bobs above, at, below 0: 12 0 0
