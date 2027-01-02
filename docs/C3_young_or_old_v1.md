@@ -31,3 +31,21 @@ Their chances for Y1 and Y2: ChatGPT 65, 80; Gemini 70, 65; DeepSeek 80, 75.
 
 Signed off by the assistant under the creator's word of 1 January (small practice rooms with practice Bobs and no new law) and the sleep mode of this night: chance that it is valid and answers its question, 75 of 100.
 `studies/C3/young.py`; the second count, written before, `studies/C3/count_young_second.py`. One Bob was tried for the code and is never counted (66,000,425, 6 days, 3 rounds).
+
+## What came out (09:25; 36 lives, counted twice, the same numbers; `studies/C3/young_out.txt`)
+The counted go, five rounds at a time:
+
+| | 1-5 | 6-10 | 11-15 | 16-20 | 21-25 | 26-30 | rounds 11 to 30 |
+|---|---|---|---|---|---|---|---|
+| young | .23 | .50 | .40 | .60 | .77 | .78 | .64 |
+| quiet | .18 | .28 | .23 | .32 | .35 | .28 | .30 |
+| town | .17 | .25 | .23 | .18 | .13 | .17 | .18 |
+
+- **Y1 yes**: young minus quiet +.34 [+.20, +.47], 11 of 12 Bobs.
+- **Y2 no**: quiet minus town +.12 [-.05, +.25], 8 of 12. Not shown, and not ruled out.
+
+So by the words fixed before, his age is enough to explain it: 122 quiet stretches in which nothing is to be learned at a table make him a much worse learner of the plate. They all had the same bread: in .99, .98 and .96 of the rounds. My guesses 55 and 50.
+
+Beside: a still copy asked after the rounds takes the plate in .81 (young), .14 (quiet), .13 (town). The numbers in two parts of his brain are larger after the quiet days than in a young one after his thirty rounds (value .86 against .66, model .51 against .31). That is known from large networks that lose their learning, but it is a trace and not a cause.
+
+Not known: if it is the learning in those days, or only that the time went by (`C3_paused_days_v1.md` asks that).
