@@ -1,0 +1,12 @@
+young 6 Bobs, all the same lives as before: True
+  after round  1: days 0.000 houses 0.843 goes 0.157 bar 0.000 | kept of the goes three rounds back nan
+  after round  6: days 0.000 houses 0.883 goes 0.117 bar 0.002 | kept of the goes three rounds back 0.99
+  after round 11: days 0.000 houses 0.861 goes 0.139 bar 0.014 | kept of the goes three rounds back 0.95
+  after round 21: days 0.000 houses 0.800 goes 0.200 bar 0.011 | kept of the goes three rounds back 0.98
+  after round 30: days 0.000 houses 0.783 goes 0.217 bar 0.014 | kept of the goes three rounds back 0.91
+quiet 6 Bobs, all the same lives as before: True
+  after round  1: days 0.892 houses 0.070 goes 0.038 bar 0.015 | kept of the goes three rounds back nan
+  after round  6: days 0.785 houses 0.141 goes 0.074 bar 0.018 | kept of the goes three rounds back 0.45
+  after round 11: days 0.734 houses 0.178 goes 0.088 bar 0.016 | kept of the goes three rounds back 0.51
+  after round 21: days 0.673 houses 0.233 goes 0.094 bar 0.016 | kept of the goes three rounds back 0.31
+  after round 30: days 0.631 houses 0.261 goes 0.107 bar 0.010 | kept of the goes three rounds back 0.14

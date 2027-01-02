@@ -4,6 +4,15 @@ Written 2 January 2027, 09:51. Practice Bobs only. The main Bob is not touched.
 ## What is known
 An old Bob learns the plate much worse than a newborn (.30 against .64), and it is the learning in his quiet days that does it (.67 when the same days are lived without learning): `C3_young_or_old_v1.md`, `C3_paused_days_v1.md`. The effect is known from large networks. What carries it in him is not known: the numbers of his brain, or his store of moments.
 
+## A look into his store (10:23; only watching, 6 of the 12 Bobs, the same lives step for step; `studies/C3/store_watch_out.txt`)
+| after 30 rounds of the lesson | young | old (quiet) |
+|---|---|---|
+| moments from the days before the lesson | none | .63 of the store |
+| moments from the goes at the table | .22 of the store | .11 |
+| of the goes three rounds back, still there | .91 | .14 |
+
+So his store is still mostly full of his quiet days after thirty rounds, and the moments of the lesson are thrown out soon. That makes the store a real suspect. It is a trace and not a proof: an old Bob who fails has more goes, and dull ones, and those would be thrown out first anyway. Only the cut can tell. The two models did not know this when they answered.
+
 ## Step 1: a cut, not a cure
 An old Bob keeps his brain and loses his stored moments right before the lesson. If he then learns like a young one, the store carries it; if not, the numbers do. It is only a way to find out. Nobody would do this to Bob himself.
 
