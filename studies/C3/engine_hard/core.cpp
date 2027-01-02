@@ -29,20 +29,20 @@ struct Flush {};
 // at every step without a gradient and ends there, where the processor is very slow; such numbers cannot change a weight.
 
 static double HARD = 0.0;                                                                                    // only in this copy (docs/C3_hardest_push_v1.md): 0 = Bob as he is
-struct P { double *p, *m, *v; int n; Vec g, top; void zero() { std::fill(g.begin(), g.end(), 0.0); } };          // one array of weights
+struct P { double *p, *m, *v; int n; Vec g, top; double k = 1.0; void zero() { std::fill(g.begin(), g.end(), 0.0); } };          // one array of weights
 static P mk(double **t, int k, int i, int n) { P q; q.p = t[i]; q.m = t[k + i]; q.v = t[2 * k + i]; q.n = n; q.g.assign(n, 0.0); q.top.assign(n, 0.0); return q; }
 
 static void adam(std::vector<P *> &ps, long long &t, double lr) {                                             // nn.Adam.step
     ++t;
     const double b1 = 0.9, b2 = 0.999, eps = 1e-8, c1 = 1.0 - b1, c2 = 1.0 - b2, B1 = 1.0 - std::pow(b1, (double)t), B2 = 1.0 - std::pow(b2, (double)t);
     for (P *q : ps) {
-        double *R p = q->p, *R m = q->m, *R v = q->v; const double *R g = q->g.data(); double *R top = q->top.data(); const int n = q->n; const double a = HARD;
+        double *R p = q->p, *R m = q->m, *R v = q->v; const double *R g = q->g.data(); double *R top = q->top.data(); const int n = q->n; const double a = HARD, rate = lr * q->k;
 #pragma omp simd
         for (int i = 0; i < n; i++) {
             m[i] = m[i] * b1 + c1 * g[i];
             v[i] = v[i] * b2 + c2 * (g[i] * g[i]);
             top[i] = top[i] > v[i] ? top[i] : v[i]; const double u = a * top[i] > v[i] ? a * top[i] : v[i];   // the largest v of its life
-            p[i] -= lr * (m[i] / B1) / (std::sqrt(u / B2) + eps);
+            p[i] -= rate * (m[i] / B1) / (std::sqrt(u / B2) + eps);
         }
     }
 }
@@ -246,4 +246,9 @@ API void pb_learn3(Core *c, int n, const uint8_t *old, const double *u, const in
 API int pb_store(Core *c, double *pri, int64_t *seq) { const size_t W = c->nrec() + c->heap.size(); if (pri) for (size_t i = 0; i < W; i++) { pri[i] = c->pool[c->whole(i)].pri; seq[i] = c->pool[c->whole(i)].seq; } return (int)W; }   // read-only: his store, in the order he draws from
 API int pb_picked(Core *c, int64_t *seq) { std::copy(c->picked.begin(), c->picked.end(), seq); return (int)c->picked.size(); }                                                                                                       // read-only: the moments he relived last
 API void pb_hard(double a) { HARD = a; }                                                                     // only in this copy: one strength for the whole process
-API void pb_rate(Core *c, double lr) { c->lr = lr; }                                                       // only in this copy: for the arm that is slower all the time
+// only in this copy, for the arm that is slower all the time: one factor for his senses and recurrent core, one for his picture of what comes next, one for his scorer
+API int pb_rates(Core *c, double gru, double model, double value) {
+    for (P *q : c->gps) q->k = gru; for (P *q : c->model.ps) q->k = model; for (P *q : c->value.ps) q->k = value;
+    for (Body *b : c->bodies) { for (P *q : b->ps) q->k = gru; for (P *q : b->hp) q->k = model; for (P *q : b->act.ps) q->k = model; for (P *q : b->blind.ps) q->k = model; }
+    return (int)c->bodies.size();
+}

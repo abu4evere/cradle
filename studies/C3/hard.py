@@ -29,11 +29,12 @@ def born(kind, i, rate=None):
     """A newborn of this kind in the small room with the empty houses."""
     L = E.lib()
     L.pb_hard.restype, L.pb_hard.argtypes = None, [C.c_double]
-    L.pb_rate.restype, L.pb_rate.argtypes = None, [C.c_void_p, C.c_double]
+    L.pb_rates.restype, L.pb_rates.argtypes = C.c_int, [C.c_void_p, C.c_double, C.c_double, C.c_double]
     L.pb_hard(1.0 if kind == "hard" else 0.0)  # for the whole process: one life at a time
     x = R.Rung("room", i)
     if kind == "slow":
-        L.pb_rate(x.him._c, x.him.cfg.lr * (rate or json.load(open(RATE))["rate"]))
+        r = rate or json.load(open(RATE))["rates"]
+        assert L.pb_rates(x.him._c, r["gru"], r["model"], r["value"]) == 1
     return x
 
 
@@ -61,7 +62,7 @@ def job(a):
 
 def moves(kind, i, days=Y.DAYS, every=97):
     """How far his numbers move in one step of his quiet days, by part; and how wrong his picture of the next moment is. Only trial Bobs."""
-    x = born(kind, i, 1.0)
+    x = born(kind, i)
     him, learn, n, got = x.him, x.him.learn, [0], {}
     parts = dict(gru=him.encoder._core_opt(), model=him.model.opt, value=him.value.opt)
     err, far = [], []
@@ -89,7 +90,7 @@ def moves(kind, i, days=Y.DAYS, every=97):
 
 if __name__ == "__main__":
     if sys.argv[1] == "one":
-        r = live(sys.argv[2], *map(int, sys.argv[3:6]), rate=.3)
+        r = live(sys.argv[2], *map(int, sys.argv[3:6]), rate=dict(gru=.76, model=.55, value=.05))
         print(r["kind"], "sec", r["sec"], "| back", G.tests(r, "back"), r["marks"], "| still", {k: round(q["takes"], 2) for k, q in r["still"].items()})
     if sys.argv[1] == "same":  # strength 0 is the Bob of today, number for number
         i, days = map(int, sys.argv[2:4])
@@ -100,16 +101,15 @@ if __name__ == "__main__":
             x.gap()
         print("strength 0 is the same brain as today, number for number:", Y.brain(x.him) == mine["brain"]["before"])
     if sys.argv[1] == "trial":
-        for kind in ("today", "hard"):
+        for kind in (sys.argv[4:] or ("today", "hard")):
             r = moves(kind, int(sys.argv[2]), *(int(a) for a in sys.argv[3:4]))
             json.dump(r, open(HERE / f"hard_trial_{kind}_{sys.argv[2]}.json", "w"))
             print(kind, "steps", r["steps"], "| moved in a step, by fifths of the days", {k: [round(q, 4) for q in v] for k, v in r["moved"].items()}, "| wrong", [round(q, 5) for q in r["wrong"]], "| sizes", {k: round(v["size"], 3) for k, v in r["size"].items()}, flush=True)
-    if sys.argv[1] == "rate":  # the speed of `slow`: the middle (geometric) of how much less `hard` moves, over the parts and the two trial Bobs, in all the quiet days
+    if sys.argv[1] == "rate":  # the speeds of `slow`: for each part, how much less `hard` moves in all the quiet days (the geometric middle of the two trial Bobs)
         M = {(k, i): json.load(open(HERE / f"hard_trial_{k}_{i}.json"))["moved"] for k in ("today", "hard") for i in (150, 175)}
-        less = {f"{p} {i}": float(np.mean(M["hard", i][p]) / np.mean(M["today", i][p])) for i in (150, 175) for p in ("gru", "model", "value")}
-        rate = round(float(np.exp(np.mean(np.log(list(less.values()))))), 3)
-        json.dump(dict(rate=rate, less=less), open(RATE, "w"))
-        print({k: round(v, 3) for k, v in less.items()}, "| rate of `slow`", rate)
+        rates = {p: round(float(np.sqrt(np.prod([np.mean(M["hard", i][p]) / np.mean(M["today", i][p]) for i in (150, 175)]))), 3) for p in ("gru", "model", "value")}
+        json.dump(dict(rates=rates), open(RATE, "w"))
+        print("speeds of `slow`", rates)
     if sys.argv[1] == "run":
         todo = [(k, i) for i in BOBS for k in KINDS if not (OUT / f"{k}_{i}.json").exists()]
         with ProcessPoolExecutor(int(sys.argv[2])) as ex:

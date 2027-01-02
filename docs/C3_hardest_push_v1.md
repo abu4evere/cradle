@@ -12,7 +12,7 @@ It is not a claim of an invention: that this way of measuring pushes plays a par
 24 new practice Bobs (66,000,451 to 474), each lives the same life three times: 122 stretches of 720 steps in the empty houses, learning all the time, then the 30 rounds of the bread lesson, as in `quiet`.
 - **today**: as he is
 - **hard**: with the change, from birth
-- **slow**: as he is, but all his learning is slower all his life by one fixed factor, so that his numbers move about as much in the quiet days as those of `hard`. The factor is the geometric mean of (movement of `hard` / movement of `today`) over three parts of the brain and two trial Bobs who are never counted (66,000,450 and 66,000,475); it is written into `hard_rate.json` and committed before the first counted life.
+- **slow**: as he is, but all his learning is slower all his life, by one fixed factor for each of three parts: his senses and recurrent core .759, his picture of what comes next .549, his scorer .049. So his numbers move as much in the quiet days as those of `hard`. The factors are measured on two trial Bobs who are never counted (66,000,450 and 66,000,475; `hard_trial_*.json`, `hard_rate.json`).
 
 ## Lines (95 of 100 interval over the 24 Bobs, rounds 11 to 30)
 - **H1**: hard minus today, above 0: the change helps an old Bob to learn.
@@ -30,4 +30,9 @@ Our hand in it, they say: one very strong push early in his life makes a number 
 Grok was asked twice; its free limit was reached.
 
 Signed off by the assistant under the creator's yes of this morning. Chance that it is valid and answers its question: 82 of 100.
-`studies/C3/hard.py run`, `hard.py count`; the second count, written before: `studies/C3/count_hard_second.py`. The engine: `studies/C3/engine_hard/core.cpp` (eight lines differ from the engine of Bob himself).
+`studies/C3/hard.py run`, `hard.py count`; the second count, written before: `studies/C3/count_hard_second.py`. The engine: `studies/C3/engine_hard/core.cpp` (what differs from the engine of Bob himself: `diff` shows it, about a dozen lines).
+
+## Changed at 12:48, still before the first counted life
+At first `slow` had one factor for the whole brain. The two trial Bobs showed that the change does not slow all parts alike: the scorer moves 20 times less, the picture of what comes next about half as much, the recurrent core three quarters as much. With one factor for all, `hard` and `slow` would have differed in which part is slow, and H2 would have said little. So each part has its own factor now. The lines and the guesses stay.
+
+Seen in the two trial Bobs (a hint, two Bobs, not counted): with the change he is also a little less wrong about the next moment in the quiet houses (.0031 and .0023 in the last fifth of the days, against .0044 and .0029), although he moves his numbers less. And in all four lives this error grows during the quiet days. Nobody has looked into why.
