@@ -51,7 +51,7 @@ A still copy takes the plate (12 places):
 - **H2 no:** +.09 [-.20, +.38].
 - **H3 no:** +.13 [-.15, +.38].
 
-By the words written before: **nothing shows that anything was left.** The sentence goes on "the town wrote over it", and that is more than three open lines can carry (4 of 4 in the council and mine): all three lie above 0, and a rest of .2 or .3 could hide in them. So: we did not find a rest of the lesson, and we cannot say that there is none.
+By the words written before: **nothing shows that anything was left.** The sentence goes on "the town wrote over it", and that is more than three open lines can carry (all three that I asked, and mine): all three lie above 0, and a rest of .2 or .3 could hide in them. So: we did not find a rest of the lesson, and we cannot say that there is none.
 
 **What I did not expect** (not a line of the plan, so a hint): **after the town he cannot learn it any more, with the same bread that teaches a newborn.** In his first days in the small room a Bob also gets one bread and then 720 steps of quiet houses, just as in the rounds after the town. Side by side, the first go after the quiet days, by five rounds:
 | | 1-5 | 6-10 | 11-15 | 16-20 | 21-25 | 26-30 |
