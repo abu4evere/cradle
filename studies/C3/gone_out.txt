@@ -1,0 +1,29 @@
+again | town by 5 rounds 0.63 0.70 0.58 0.37 0.42 0.35 | back by 5 rounds 0.42 0.25 0.28 0.37 0.23 0.15 | goes more, town and back 0.8 1.2 | own plates in the town 7.0 | breads before 100
+first | town by 5 rounds 0.18 0.23 0.13 0.17 0.27 0.25 | back by 5 rounds 0.20 0.25 0.25 0.22 0.13 0.12 | goes more, town and back 2.3 2.7 | own plates in the town 5.5 | breads before 0
+   H1 back, rounds 1 to 10: again - first: +0.11 [-0.07, +0.27] no
+   H2 again, a still copy takes: back 1 - town 30: +0.09 [-0.19, +0.38] no
+   H3 a still copy takes, back 1: again - first: +0.13 [-0.15, +0.39] no
+beside:
+again a still copy: | before: takes 0.54, an imagined reach goes 0.48 of the way | town 1: takes 0.35, an imagined reach goes 0.35 of the way | town 30: takes 0.20, an imagined reach goes 0.12 of the way | back 1: takes 0.29, an imagined reach goes 0.14 of the way | back 30: takes 0.26, an imagined reach goes 0.11 of the way
+first a still copy: | before: takes 0.14, an imagined reach goes 0.31 of the way | town 1: takes 0.03, an imagined reach goes 0.20 of the way | town 30: takes 0.03, an imagined reach goes 0.13 of the way | back 1: takes 0.16, an imagined reach goes 0.13 of the way | back 30: takes 0.06, an imagined reach goes 0.07 of the way
+   again: back, rounds 1 to 5, minus the last 10 in the town: +0.03 [-0.16, +0.21] no
+   the last 10 in the town: again - first: +0.12 [-0.01, +0.26] no
+   back, rounds 21 to 30: again - first: +0.07 [-0.03, +0.18] no
+
+--- second count (count_gone_second.py) ---
+again town [0.633, 0.7, 0.583, 0.367, 0.417, 0.35]
+again back [0.417, 0.25, 0.283, 0.367, 0.233, 0.15]
+first town [0.183, 0.233, 0.133, 0.167, 0.267, 0.25]
+first back [0.2, 0.25, 0.25, 0.217, 0.133, 0.117]
+H1: +0.108 [-0.067, +0.275] no | Bobs above, at, below 0: 8 0 4
+again a still copy takes {'before': 0.542, 'town 1': 0.347, 'town 30': 0.201, 'back 1': 0.292, 'back 30': 0.264}
+first a still copy takes {'before': 0.139, 'town 1': 0.035, 'town 30': 0.035, 'back 1': 0.16, 'back 30': 0.062}
+H2: +0.090 [-0.201, +0.375] no | Bobs above, at, below 0: 5 2 5
+H3: +0.132 [-0.146, +0.382] no | Bobs above, at, below 0: 6 3 3
+
+--- beside, made after the count (gone_newborn.py) ---
+stretches per Bob [99, 100, 1, 99, 99, 97, 100, 86, 100, 100, 100, 98] ate in the small room [99, 100, 0, 99, 99, 97, 100, 86, 100, 100, 100, 98] took a plate in go, 10+ steps [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+newborn, rounds 1-30 by 5 [0.31 0.49 0.62 0.64 0.75 0.8 ] (11, 30)
+newborn rounds 11-30 minus again back 11-30 +0.45 [+0.34, +0.57] above 0: 11 of 11
+newborn rounds 11-30 minus first back 11-30 +0.51 [+0.42, +0.61] above 0: 11 of 11
+rounds with a bread {'again town': 0.99, 'again back': 0.99, 'first town': 0.95, 'first back': 0.93}

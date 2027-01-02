@@ -33,3 +33,37 @@ Their chances for H1 and the old H2: ChatGPT 65, 85; Gemini 70, 85; DeepSeek 60,
 **My guesses** (H1, H2, H3; of 100): 65, 50, 55.
 
 `studies/C3/gone.py`; the second count, written before, `studies/C3/count_gone_second.py`. One Bob was tried for the code and is never counted (66,000,425, up to 4 breads and 3 rounds).
+
+## What came out (2 January 2027, 06:56; 24 lives, counted twice, `studies/C3/gone_out.txt`)
+How often the first go after his other life was right, by five rounds:
+| | town 1-5 | 6-10 | 11-15 | 16-20 | 21-25 | 26-30 | back 1-5 | 6-10 | 11-15 | 16-20 | 21-25 | 26-30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| again | .63 | .70 | .58 | .37 | .42 | .35 | .42 | .25 | .28 | .37 | .23 | .15 |
+| first | .18 | .23 | .13 | .17 | .27 | .25 | .20 | .25 | .25 | .22 | .13 | .12 |
+
+A still copy takes the plate (12 places):
+| | before the town | town 1 | town 30 | back 1 | back 30 |
+|---|---|---|---|---|---|
+| again | .54 | .35 | .20 | .29 | .26 |
+| first | .14 | .03 | .03 | .16 | .06 |
+
+- **H1 no:** +.11 [-.07, +.27].
+- **H2 no:** +.09 [-.20, +.38].
+- **H3 no:** +.13 [-.15, +.38].
+
+By the words written before: **nothing shows that anything was left.** The sentence goes on "the town wrote over it", and that is more than three open lines can carry (4 of 4 in the council and mine): all three lie above 0, and a rest of .2 or .3 could hide in them. So: we did not find a rest of the lesson, and we cannot say that there is none.
+
+**What I did not expect** (not a line of the plan, so a hint): **after the town he cannot learn it any more, with the same bread that teaches a newborn.** In his first days in the small room a Bob also gets one bread and then 720 steps of quiet houses, just as in the rounds after the town. Side by side, the first go after the quiet days, by five rounds:
+| | 1-5 | 6-10 | 11-15 | 16-20 | 21-25 | 26-30 |
+|---|---|---|---|---|---|---|
+| a newborn (the first rounds of `again`, 11 Bobs) | .31 | .49 | .62 | .64 | .75 | .80 |
+| `first`, back from the town, never had the lesson | .20 | .25 | .25 | .22 | .13 | .12 |
+| `again`, back from the town, had it once | .42 | .25 | .28 | .37 | .23 | .15 |
+
+Rounds 11 to 30, the newborn minus `first`: +.51 [+.42, +.61], 11 of 11 Bobs; minus `again`: +.45 [+.34, +.57], 11 of 11. They all ate: a bread in .99 of the rounds of `again`, .93 of `first`. (Bob 128 is not in this table: in the small room he took a hundred plates and never ate from one.) So it is not that he starves of practice. Something has made him a bad learner of this, his age (122 stretches of 720 steps) or the town. These two lives cannot tell which.
+
+**A mistake of mine, found at 07:01.** I had first counted only the go that is tested, and not the ones after it, and so I believed that he had a bread in half of the rounds only, and that few breads were the cause. I also wrote to the council that in the small room one go follows the other. Both were wrong. Their answers of 06:57 to 07:00 (ChatGPT, Gemini, DeepSeek; Grok not asked, its free limit) rest on these wrong words. What stands of them: the three open lines do not show that the lesson is erased, and the strongest other story, by all three, is the one that the right numbers now speak for: what the town did to his brain works on, and even quiet days do not help him.
+
+My guesses (65, 50, 55) and the council's (55 to 70 for H1) were too high.
+
+Practice Bobs, the wider brain, 12 of them, a look.
